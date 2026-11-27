@@ -1,54 +1,54 @@
 {
-  "inspectedAt": "2026-11-20T11:10:48.213Z",
+  "inspectedAt": "2026-11-27T13:00:05.610Z",
   "note": "Dates are valid row/period labels and may be weekly or monthly labels, not actual observation dates. Read source meta for as-of/check dates. Compare daily, monthly, quarterly and semiannual disclosure schedules separately; this report alone does not prove source freshness.",
   "sources": {
     "market_overview_data": {
       "meta": {
-        "checkedThrough": "20261120",
-        "end": "2026-11-20"
+        "checkedThrough": "20261127",
+        "end": "2026-11-27"
       },
       "series": {
         "sh": {
-          "rows": 4001,
+          "rows": 4006,
           "firstDate": "2010-05-31",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "close": "2026-11-20",
-            "volumeYiShou": "2026-11-20",
-            "amountYi": "2026-11-20",
-            "pe": "2026-11-20",
-            "pb": "2026-11-20",
-            "earnings": "2026-11-20"
+            "close": "2026-11-27",
+            "volumeYiShou": "2026-11-27",
+            "amountYi": "2026-11-27",
+            "pe": "2026-11-27",
+            "pb": "2026-11-27",
+            "earnings": "2026-11-27"
           }
         },
         "sz": {
-          "rows": 1669,
+          "rows": 1674,
           "firstDate": "2019-12-31",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "close": "2026-11-20",
-            "volumeYiShou": "2026-11-20",
-            "amountYi": "2026-11-20"
+            "close": "2026-11-27",
+            "volumeYiShou": "2026-11-27",
+            "amountYi": "2026-11-27"
           }
         },
         "k50": {
-          "rows": 1669,
+          "rows": 1674,
           "firstDate": "2019-12-31",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "close": "2026-11-20",
-            "volumeYiShou": "2026-11-20",
-            "amountYi": "2026-11-20",
-            "pe": "2026-11-20",
-            "pb": "2026-11-20",
-            "earnings": "2026-11-20"
+            "close": "2026-11-27",
+            "volumeYiShou": "2026-11-27",
+            "amountYi": "2026-11-27",
+            "pe": "2026-11-27",
+            "pb": "2026-11-27",
+            "earnings": "2026-11-27"
           }
         }
       }
     },
     "index_profit_data": {
       "meta": {
-        "end": "2026-11-20",
+        "end": "2026-11-27",
         "unit": "亿元",
         "profit": "指数成分股归母净利润TTM汇总",
         "source": "Tushare index_weight + income"
@@ -95,19 +95,19 @@
     "valuation_data": {
       "meta": {
         "start": "2006-01-01",
-        "end": "2026-11-20",
+        "end": "2026-11-27",
         "bond": "中债国债收益率曲线 10年期到期收益率",
         "spread": "100 / PE(TTM) - 10年期国债收益率",
         "indices": "创业板指(399006.SZ) / 科创综指(000680.SH)"
       },
       "series": {
         "sh": {
-          "rows": 844,
+          "rows": 845,
           "firstDate": "2010-06-04",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "pb": "2026-11-20",
-            "pbPercentile": "2026-11-20"
+            "pb": "2026-11-27",
+            "pbPercentile": "2026-11-27"
           }
         }
       }
@@ -119,17 +119,17 @@
         "frequency": "daily",
         "methodVersion": 3,
         "eventSignature": "df4aa793d54bf82616dbe92efaedb6eb0746b3b8d884ff5ec2cd8c0bb3608299",
-        "fetchedAt": "2026-11-20T11:10:42.007281+00:00"
+        "fetchedAt": "2026-11-27T12:57:44.017060+00:00"
       },
       "series": {
         "rows": {
-          "rows": 439,
+          "rows": 444,
           "firstDate": "2025-01-27",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "pe": "2026-11-20",
-            "members": "2026-11-20",
-            "profitCoverage": "2026-11-20"
+            "pe": "2026-11-27",
+            "members": "2026-11-27",
+            "profitCoverage": "2026-11-27"
           }
         }
       }
@@ -138,20 +138,20 @@
       "meta": {
         "tsCode": "000680.SH",
         "source": "中证指数官方历史行情",
-        "sourceUrl": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000680&startDate=20260822&endDate=20261120",
+        "sourceUrl": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000680&startDate=20260822&endDate=20261127",
         "field": "peg（官网历史行情的滚动市盈率）",
         "startDate": "20191231",
         "requestStartDate": "20260822",
-        "endDate": "20261120",
-        "fetchedAt": "2026-11-20T11:10:22.665086+00:00"
+        "endDate": "20261127",
+        "fetchedAt": "2026-11-27T12:57:44.871264+00:00"
       },
       "series": {
         "rows": {
-          "rows": 485,
+          "rows": 490,
           "firstDate": "2024-10-23",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "pe": "2026-11-20"
+            "pe": "2026-11-27"
           }
         }
       }
@@ -163,7 +163,7 @@
         "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000680factsheet.pdf",
         "method": "滚动市盈率；指数指标采用个股计算用股本计算",
         "frequency": "官方月末快照",
-        "fetchedAt": "2026-11-20T11:10:22.464920+00:00",
+        "fetchedAt": "2026-11-27T12:57:44.525297+00:00",
         "sha256": "845e7230624c662dbc340e2201abfead5005b098b5f746c34e2b0d5e0734a31e",
         "archive": "work/sources/000680-2026-10-30.pdf",
         "retrieval": "verified_unchanged_archive"
@@ -182,9 +182,9 @@
     },
     "retail_sentiment_data": {
       "meta": {
-        "updated": "2026-11-20",
+        "updated": "2026-11-27",
         "start": "2005-01-04",
-        "end": "2026-11-20",
+        "end": "2026-11-27",
         "frequency": "weekly",
         "sources": {
           "market": "Tushare daily_info",
@@ -195,17 +195,17 @@
       },
       "series": {
         "series": {
-          "rows": 1115,
+          "rows": 1116,
           "firstDate": "2005-01-07",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "amount": "2026-11-20",
-            "volumeProxy": "2026-11-20",
-            "turnover": "2026-11-20",
-            "marginBalance": "2026-11-20",
-            "marginFloatRatio": "2026-11-20",
-            "marginBuyRatio": "2026-11-20",
-            "limitUpCount": "2026-11-20"
+            "amount": "2026-11-27",
+            "volumeProxy": "2026-11-27",
+            "turnover": "2026-11-27",
+            "marginBalance": "2026-11-27",
+            "marginFloatRatio": "2026-11-27",
+            "marginBuyRatio": "2026-11-27",
+            "limitUpCount": "2026-11-27"
           }
         }
       }
@@ -227,108 +227,108 @@
       },
       "series": {
         "sh": {
-          "rows": 845,
+          "rows": 846,
           "firstDate": "2010-06-04",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "turnover": "2026-11-20",
-            "memberCount": "2026-11-20",
-            "marginMatched": "2026-11-20",
-            "capCoverage": "2026-11-20",
-            "marginBalance": "2026-11-19",
-            "marginFloatRatio": "2026-11-19",
-            "limitUpCount": "2026-11-20"
+            "turnover": "2026-11-27",
+            "memberCount": "2026-11-27",
+            "marginMatched": "2026-11-27",
+            "capCoverage": "2026-11-27",
+            "marginBalance": "2026-11-26",
+            "marginFloatRatio": "2026-11-26",
+            "limitUpCount": "2026-11-27"
           }
         },
         "k50": {
-          "rows": 326,
+          "rows": 327,
           "firstDate": "2020-07-24",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "turnover": "2026-11-20",
-            "limitUpCount": "2026-11-20",
-            "memberCount": "2026-11-20",
-            "marginMatched": "2026-11-20",
-            "marginBalance": "2026-11-19",
-            "marginFloatRatio": "2026-11-19",
-            "capCoverage": "2026-11-20"
+            "turnover": "2026-11-27",
+            "limitUpCount": "2026-11-27",
+            "memberCount": "2026-11-27",
+            "marginMatched": "2026-11-27",
+            "marginBalance": "2026-11-26",
+            "marginFloatRatio": "2026-11-26",
+            "capCoverage": "2026-11-27"
           }
         },
         "sz": {
-          "rows": 95,
+          "rows": 96,
           "firstDate": "2025-01-27",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "turnover": "2026-11-20",
-            "marginBalance": "2026-11-19",
-            "marginFloatRatio": "2026-11-19",
-            "limitUpCount": "2026-11-20",
-            "memberCount": "2026-11-20",
-            "capCoverage": "2026-11-20",
-            "marginMatched": "2026-11-20"
+            "turnover": "2026-11-27",
+            "marginBalance": "2026-11-26",
+            "marginFloatRatio": "2026-11-26",
+            "limitUpCount": "2026-11-27",
+            "memberCount": "2026-11-27",
+            "capCoverage": "2026-11-27",
+            "marginMatched": "2026-11-27"
           }
         }
       }
     },
     "retail_weekly_averages": {
       "meta": {
-        "updated": "2026-11-20T19:10:30",
-        "end": "2026-11-20",
+        "updated": "2026-11-27T20:57:53",
+        "end": "2026-11-27",
         "sampling": "ISO calendar week; arithmetic mean of all trading days, labelled last observed trading day; missing day values leave a null week",
         "starTurnover": "As-of index constituents, daily circ_mv-weighted turnover, >=95% cap-row coverage; then arithmetic daily mean"
       },
       "series": {
         "market": {
-          "rows": 1115,
+          "rows": 1116,
           "firstDate": "2005-01-07",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "tradingDays": "2026-11-20",
-            "amount": "2026-11-20",
-            "volume": "2026-11-20",
-            "turnover": "2026-11-20"
+            "tradingDays": "2026-11-27",
+            "amount": "2026-11-27",
+            "volume": "2026-11-27",
+            "turnover": "2026-11-27"
           }
         },
         "sh": {
-          "rows": 844,
+          "rows": 845,
           "firstDate": "2010-06-04",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "tradingDays": "2026-11-20",
-            "amount": "2026-11-20",
-            "volume": "2026-11-20",
-            "turnover": "2026-11-20"
+            "tradingDays": "2026-11-27",
+            "amount": "2026-11-27",
+            "volume": "2026-11-27",
+            "turnover": "2026-11-27"
           }
         },
         "k50": {
-          "rows": 353,
+          "rows": 354,
           "firstDate": "2020-01-03",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "tradingDays": "2026-11-20",
-            "amount": "2026-11-20",
-            "volume": "2026-11-20",
-            "turnover": "2026-11-20"
+            "tradingDays": "2026-11-27",
+            "amount": "2026-11-27",
+            "volume": "2026-11-27",
+            "turnover": "2026-11-27"
           }
         },
         "sz": {
-          "rows": 353,
+          "rows": 354,
           "firstDate": "2020-01-03",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "tradingDays": "2026-11-20",
-            "amount": "2026-11-20",
-            "volume": "2026-11-20",
-            "turnover": "2026-11-20"
+            "tradingDays": "2026-11-27",
+            "amount": "2026-11-27",
+            "volume": "2026-11-27",
+            "turnover": "2026-11-27"
           }
         }
       }
     },
     "large_money_sentiment_data": {
       "meta": {
-        "updated": "2026-11-20",
+        "updated": "2026-11-27",
         "start": "2002-01-11",
-        "end": "2026-11-20",
+        "end": "2026-11-27",
         "northEnd": "2024-08-16",
         "northAggregation": "sum of daily net flows / 100; weekly CNY hundred-million",
         "weekDateSemantics": "ISO week period labelled by last exchange trading day; full weekly amounts, not Friday-only observations",
@@ -340,14 +340,14 @@
       },
       "series": {
         "series": {
-          "rows": 1252,
+          "rows": 1253,
           "firstDate": "2002-01-11",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "holderNetShares": "2026-11-20",
-            "holderNetAmount": "2026-11-20",
-            "blockAmount": "2026-11-20",
-            "institutionBlockNet": "2026-11-20",
+            "holderNetShares": "2026-11-27",
+            "holderNetAmount": "2026-11-27",
+            "blockAmount": "2026-11-27",
+            "institutionBlockNet": "2026-11-27",
             "northMoney": "2024-08-16"
           }
         }
@@ -355,39 +355,39 @@
     },
     "large_money_index_data": {
       "meta": {
-        "updated": "2026-11-20",
+        "updated": "2026-11-27",
         "source": "Tushare index_weight, block_trade, stk_holdertrade",
         "holderAmountUnit": "100 million yuan"
       },
       "series": {
         "sh": {
-          "rows": 841,
+          "rows": 842,
           "firstDate": "2010-07-02",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "blockAmount": "2026-11-20",
-            "institutionBlockNet": "2026-11-20",
-            "holderNetAmount": "2026-11-20"
+            "blockAmount": "2026-11-27",
+            "institutionBlockNet": "2026-11-27",
+            "holderNetAmount": "2026-11-27"
           }
         },
         "k50": {
-          "rows": 324,
+          "rows": 325,
           "firstDate": "2020-07-31",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "blockAmount": "2026-11-20",
-            "institutionBlockNet": "2026-11-20",
-            "holderNetAmount": "2026-11-20"
+            "blockAmount": "2026-11-27",
+            "institutionBlockNet": "2026-11-27",
+            "holderNetAmount": "2026-11-27"
           }
         },
         "sz": {
-          "rows": 94,
+          "rows": 95,
           "firstDate": "2025-01-27",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "blockAmount": "2026-11-20",
-            "institutionBlockNet": "2026-11-20",
-            "holderNetAmount": "2026-11-20"
+            "blockAmount": "2026-11-27",
+            "institutionBlockNet": "2026-11-27",
+            "holderNetAmount": "2026-11-27"
           }
         }
       }
@@ -398,8 +398,8 @@
         "frequency": "semiannual",
         "coverageThreshold": 90,
         "checkedAt": {
-          "20251231": "2026-11-14T22:00:29.395098",
-          "20260630": "2026-11-14T22:05:47.181289"
+          "20251231": "2026-11-27T20:57:04.062515",
+          "20260630": "2026-11-27T21:00:05.346448"
         },
         "incrementalBaseline": "2026-11-03T20:07:17.791508",
         "scope": "active stock/mixed fund sample with >=90% disclosed stock holdings"
@@ -432,26 +432,26 @@
         "definition": "same-date outstanding shares times unadjusted unit NAV; no market-price proxy",
         "coverageThreshold": 90,
         "maxObservationAgeDays": 15,
-        "updated": "2026-11-20",
+        "updated": "2026-11-27",
         "scope": "unique ETFs tracking 399006.SZ, 000688.SH or 000680.SH, including delisted funds",
         "dateSemantics": "weekly exchange-session label; same-date shares and NAV, announced no later than label; see observationDates"
       },
       "series": {
         "series": {
-          "rows": 765,
+          "rows": 766,
           "firstDate": "2011-12-16",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
-            "funds": "2026-11-20",
-            "eligibleFunds": "2026-11-20",
-            "coverage": "2026-11-20",
-            "groupCoverage.sh": "2026-11-20",
-            "sh": "2026-11-20",
-            "total": "2026-11-20",
-            "groupCoverage.k50": "2026-11-20",
-            "k50": "2026-11-20",
-            "groupCoverage.sz": "2026-11-20",
-            "sz": "2026-11-20"
+            "funds": "2026-11-27",
+            "eligibleFunds": "2026-11-27",
+            "coverage": "2026-11-27",
+            "groupCoverage.sh": "2026-11-27",
+            "sh": "2026-11-27",
+            "total": "2026-11-27",
+            "groupCoverage.k50": "2026-11-27",
+            "k50": "2026-11-27",
+            "groupCoverage.sz": "2026-11-27",
+            "sz": "2026-11-27"
           }
         }
       }
@@ -487,20 +487,20 @@
     },
     "official_sentiment_data": {
       "meta": {
-        "updated": "2026-11-20",
+        "updated": "2026-11-27",
         "schemaVersion": 5,
         "ipoDefinition": "IPO发行总额：发行总量（万股）×发行价格（元/股）÷10000，单位亿元，未扣发行费用；若含老股转让不等于公司实际净募集资金。",
         "ipoBoardCoverage": {
           "chinext": {
             "name": "创业板",
             "startMonth": "200909",
-            "records": 1451,
+            "records": 1452,
             "missingAmountRecords": 1
           },
           "star": {
             "name": "科创板",
             "startMonth": "201906",
-            "records": 623,
+            "records": 624,
             "missingAmountRecords": 0
           }
         },
@@ -511,7 +511,7 @@
         "holderDefinition": "沪深京A股重要股东公告中可按变动股数×披露均价计算的金额，减持减增持；非完整市场净流出。",
         "boardDefinition": "同批公告按股票上市板块汇总：300/301/302.SZ属创业板、688/689.SH属科创板，不按指数成分筛选。",
         "start": "1991-12-31",
-        "end": "2026-11-20",
+        "end": "2026-11-27",
         "frequency": "monthly",
         "sources": {
           "ipo": "Tushare new_share",
@@ -535,45 +535,45 @@
         "series": {
           "rows": 420,
           "firstDate": "1991-12-31",
-          "lastDate": "2026-11-20",
+          "lastDate": "2026-11-27",
           "latestValidDate": {
             "m2Yoy": "2026-10-31",
             "m1Yoy": "2026-10-31",
             "socialFinancing": "2026-10-31",
-            "ipoFund": "2026-11-20",
-            "ipoCount": "2026-11-20",
-            "ipoMissingFunds": "2026-11-20",
-            "stampDutyRate": "2026-11-20",
-            "ipoBoards.chinext.ipoFund": "2026-11-20",
-            "ipoBoards.chinext.ipoCount": "2026-11-20",
-            "ipoBoards.chinext.ipoMissingFunds": "2026-11-20",
-            "lpr1y": "2026-11-20",
-            "holderReductionAmount": "2026-11-20",
-            "holderNetReductionAmount": "2026-11-20",
-            "holderCoverage.market.records": "2026-11-20",
-            "holderCoverage.market.pricedRecords": "2026-11-20",
-            "holderCoverage.market.missingRecords": "2026-11-20",
-            "holderCoverage.chinext.records": "2026-11-20",
-            "holderCoverage.chinext.pricedRecords": "2026-11-20",
-            "holderCoverage.chinext.missingRecords": "2026-11-20",
-            "holderBoards.chinext.holderNetReductionAmount": "2026-11-20",
-            "holderBoards.chinext.holderReductionAmount": "2026-11-20",
-            "ipoBoards.star.ipoFund": "2026-11-20",
-            "ipoBoards.star.ipoCount": "2026-11-20",
-            "ipoBoards.star.ipoMissingFunds": "2026-11-20",
-            "holderCoverage.star.records": "2026-11-20",
-            "holderCoverage.star.pricedRecords": "2026-11-20",
-            "holderCoverage.star.missingRecords": "2026-11-20",
-            "holderBoards.star.holderNetReductionAmount": "2026-11-20",
-            "holderBoards.star.holderReductionAmount": "2026-11-20",
-            "lpr5y": "2026-11-20"
+            "ipoFund": "2026-11-27",
+            "ipoCount": "2026-11-27",
+            "ipoMissingFunds": "2026-11-27",
+            "stampDutyRate": "2026-11-27",
+            "ipoBoards.chinext.ipoFund": "2026-11-27",
+            "ipoBoards.chinext.ipoCount": "2026-11-27",
+            "ipoBoards.chinext.ipoMissingFunds": "2026-11-27",
+            "lpr1y": "2026-11-27",
+            "holderReductionAmount": "2026-11-27",
+            "holderNetReductionAmount": "2026-11-27",
+            "holderCoverage.market.records": "2026-11-27",
+            "holderCoverage.market.pricedRecords": "2026-11-27",
+            "holderCoverage.market.missingRecords": "2026-11-27",
+            "holderCoverage.chinext.records": "2026-11-27",
+            "holderCoverage.chinext.pricedRecords": "2026-11-27",
+            "holderCoverage.chinext.missingRecords": "2026-11-27",
+            "holderBoards.chinext.holderNetReductionAmount": "2026-11-27",
+            "holderBoards.chinext.holderReductionAmount": "2026-11-27",
+            "ipoBoards.star.ipoFund": "2026-11-27",
+            "ipoBoards.star.ipoCount": "2026-11-27",
+            "ipoBoards.star.ipoMissingFunds": "2026-11-27",
+            "holderCoverage.star.records": "2026-11-27",
+            "holderCoverage.star.pricedRecords": "2026-11-27",
+            "holderCoverage.star.missingRecords": "2026-11-27",
+            "holderBoards.star.holderNetReductionAmount": "2026-11-27",
+            "holderBoards.star.holderReductionAmount": "2026-11-27",
+            "lpr5y": "2026-11-27"
           }
         }
       }
     },
     "refinancing_data": {
       "meta": {
-        "updated": "2026-11-20T19:10:42+08:00",
+        "updated": "2026-11-27T20:58:05+08:00",
         "schemaVersion": 2,
         "provider": "东方财富数据中心",
         "source": "https://data.eastmoney.com/other/qbzf.html",
@@ -586,8 +586,8 @@
         "currentMonthExcluded": true,
         "start": "2008-01-31",
         "end": "2026-10-31",
-        "excludedInitialOfferings": 361,
-        "sourceRecords": 5728
+        "excludedInitialOfferings": 362,
+        "sourceRecords": 5732
       },
       "series": {
         "series": {

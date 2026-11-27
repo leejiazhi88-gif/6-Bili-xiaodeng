@@ -1,12 +1,12 @@
 {
-  "cutoff": "20261120",
+  "cutoff": "20261127",
   "rule": "Natural ISO week, last actual exchange trading day. Weekly means/sums keep their numerical definition. Earlier source observations and weeks without trading sessions remain explicit exceptions; no artificial Friday observations.",
   "series": {
     "retail_sentiment_data.series": {
-      "points": 1115,
-      "lastDate": "2026-11-20",
+      "points": 1116,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 1056,
+        "Fri": 1057,
         "Wed": 23,
         "Mon": 5,
         "Tue": 8,
@@ -17,10 +17,10 @@
       "noSessionWeekLabels": []
     },
     "retail_weekly_averages.market": {
-      "points": 1115,
-      "lastDate": "2026-11-20",
+      "points": 1116,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 1056,
+        "Fri": 1057,
         "Wed": 23,
         "Mon": 5,
         "Tue": 8,
@@ -31,10 +31,10 @@
       "noSessionWeekLabels": []
     },
     "retail_weekly_averages.sh": {
-      "points": 844,
-      "lastDate": "2026-11-20",
+      "points": 845,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 795,
+        "Fri": 796,
         "Tue": 7,
         "Thu": 20,
         "Wed": 18,
@@ -45,10 +45,10 @@
       "noSessionWeekLabels": []
     },
     "retail_weekly_averages.k50": {
-      "points": 353,
-      "lastDate": "2026-11-20",
+      "points": 354,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 330,
+        "Fri": 331,
         "Thu": 11,
         "Wed": 8,
         "Tue": 2,
@@ -59,10 +59,10 @@
       "noSessionWeekLabels": []
     },
     "retail_weekly_averages.sz": {
-      "points": 353,
-      "lastDate": "2026-11-20",
+      "points": 354,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 330,
+        "Fri": 331,
         "Thu": 11,
         "Wed": 8,
         "Tue": 2,
@@ -73,10 +73,10 @@
       "noSessionWeekLabels": []
     },
     "retail_index_metrics.sh": {
-      "points": 845,
-      "lastDate": "2026-11-20",
+      "points": 846,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 795,
+        "Fri": 796,
         "Tue": 7,
         "Thu": 21,
         "Wed": 18,
@@ -85,17 +85,17 @@
       "nonWeekEndObservationCount": 1,
       "nonWeekEndExamples": [
         {
-          "observedDate": "2026-11-19",
-          "calendarWeekEnd": "20261120"
+          "observedDate": "2026-11-26",
+          "calendarWeekEnd": "20261127"
         }
       ],
       "noSessionWeekLabels": []
     },
     "retail_index_metrics.k50": {
-      "points": 326,
-      "lastDate": "2026-11-20",
+      "points": 327,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 305,
+        "Fri": 306,
         "Wed": 7,
         "Thu": 10,
         "Tue": 2,
@@ -104,18 +104,18 @@
       "nonWeekEndObservationCount": 1,
       "nonWeekEndExamples": [
         {
-          "observedDate": "2026-11-19",
-          "calendarWeekEnd": "20261120"
+          "observedDate": "2026-11-26",
+          "calendarWeekEnd": "20261127"
         }
       ],
       "noSessionWeekLabels": []
     },
     "retail_index_metrics.sz": {
-      "points": 95,
-      "lastDate": "2026-11-20",
+      "points": 96,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
         "Mon": 1,
-        "Fri": 85,
+        "Fri": 86,
         "Thu": 5,
         "Wed": 3,
         "Tue": 1
@@ -123,17 +123,17 @@
       "nonWeekEndObservationCount": 1,
       "nonWeekEndExamples": [
         {
-          "observedDate": "2026-11-19",
-          "calendarWeekEnd": "20261120"
+          "observedDate": "2026-11-26",
+          "calendarWeekEnd": "20261127"
         }
       ],
       "noSessionWeekLabels": []
     },
     "large_money_sentiment_data.series": {
-      "points": 1252,
-      "lastDate": "2026-11-20",
+      "points": 1253,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 1190,
+        "Fri": 1191,
         "Wed": 24,
         "Tue": 9,
         "Thu": 24,
@@ -147,10 +147,10 @@
       ]
     },
     "large_money_index_data.sh": {
-      "points": 841,
-      "lastDate": "2026-11-20",
+      "points": 842,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 791,
+        "Fri": 792,
         "Tue": 7,
         "Thu": 20,
         "Wed": 18,
@@ -164,10 +164,10 @@
       ]
     },
     "large_money_index_data.k50": {
-      "points": 324,
-      "lastDate": "2026-11-20",
+      "points": 325,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 304,
+        "Fri": 305,
         "Wed": 7,
         "Thu": 9,
         "Tue": 2,
@@ -178,11 +178,11 @@
       "noSessionWeekLabels": []
     },
     "large_money_index_data.sz": {
-      "points": 94,
-      "lastDate": "2026-11-20",
+      "points": 95,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
         "Mon": 1,
-        "Fri": 85,
+        "Fri": 86,
         "Thu": 4,
         "Wed": 3,
         "Tue": 1
@@ -192,10 +192,10 @@
       "noSessionWeekLabels": []
     },
     "large_money_etf_assets.series": {
-      "points": 765,
-      "lastDate": "2026-11-20",
+      "points": 766,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 719,
+        "Fri": 720,
         "Thu": 19,
         "Wed": 18,
         "Mon": 4,
@@ -206,10 +206,10 @@
       "noSessionWeekLabels": []
     },
     "valuation_data.sh": {
-      "points": 844,
-      "lastDate": "2026-11-20",
+      "points": 845,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 795,
+        "Fri": 796,
         "Tue": 7,
         "Thu": 20,
         "Wed": 18,
@@ -220,10 +220,10 @@
       "noSessionWeekLabels": []
     },
     "overview.sh": {
-      "points": 844,
-      "lastDate": "2026-11-20",
+      "points": 845,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 795,
+        "Fri": 796,
         "Tue": 7,
         "Thu": 20,
         "Wed": 18,
@@ -234,10 +234,10 @@
       "noSessionWeekLabels": []
     },
     "overview.sz": {
-      "points": 353,
-      "lastDate": "2026-11-20",
+      "points": 354,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 330,
+        "Fri": 331,
         "Thu": 11,
         "Wed": 8,
         "Tue": 2,
@@ -248,10 +248,10 @@
       "noSessionWeekLabels": []
     },
     "overview.k50": {
-      "points": 353,
-      "lastDate": "2026-11-20",
+      "points": 354,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 330,
+        "Fri": 331,
         "Thu": 11,
         "Wed": 8,
         "Tue": 2,
@@ -262,11 +262,11 @@
       "noSessionWeekLabels": []
     },
     "overview.overviewPe.sz": {
-      "points": 94,
-      "lastDate": "2026-11-20",
+      "points": 95,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
         "Mon": 1,
-        "Fri": 85,
+        "Fri": 86,
         "Thu": 4,
         "Wed": 3,
         "Tue": 1
@@ -276,10 +276,10 @@
       "noSessionWeekLabels": []
     },
     "overview.officialOverviewPe.sz": {
-      "points": 104,
-      "lastDate": "2026-11-20",
+      "points": 105,
+      "lastDate": "2026-11-27",
       "weekdayCounts": {
-        "Fri": 94,
+        "Fri": 95,
         "Mon": 1,
         "Thu": 4,
         "Wed": 3,
