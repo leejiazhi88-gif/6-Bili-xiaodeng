@@ -222,7 +222,7 @@ const script = `
           splitLine: { lineStyle: { color: "#1b3737" } }
         },
         dataZoom: [
-          { type: "slider", bottom: 12, height: 22, start: zoomStart, end: zoomEnd,
+          { type: "slider", brushSelect: false, bottom: 12, height: 22, start: zoomStart, end: zoomEnd,
             borderColor: "#35545a", backgroundColor: "#0e2022",
             fillerColor: "rgba(246,200,95,.18)", handleStyle: { color: "#f5c96a" },
             textStyle: { color: "#8fa5bf" } }

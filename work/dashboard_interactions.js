@@ -45,6 +45,13 @@ function runtime() {
     if (!node) continue;
     const chart = echarts.getInstanceByDom(node);
     if (!chart) continue;
+    // Match project 1: the selected range grabs; the edge handles still resize.
+    const renderer = chart.getZr();
+    renderer.on('mousemove', ({target}) => {
+      if (target?.draggable && target.cursor === 'ew-resize' && typeof target.ondragstart === 'function') {
+        renderer.setCursorStyle('grab');
+      }
+    });
     const shell = document.createElement('div'); shell.className = 'chart-reading-shell';
     node.before(shell); shell.append(node);
     if (id.startsWith('chart-volume-')) shell.classList.add('volume-reading-shell');

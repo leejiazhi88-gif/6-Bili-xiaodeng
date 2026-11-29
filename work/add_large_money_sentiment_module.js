@@ -299,7 +299,7 @@ const script = `
             splitLine: { lineStyle: { color: "#1b3737" } } },
         ],
         dataZoom: [
-          { type: "slider", bottom: 12, height: 22, start: zoomStart, end: zoomEnd,
+          { type: "slider", brushSelect: false, bottom: 12, height: 22, start: zoomStart, end: zoomEnd,
             borderColor: "#35545a", backgroundColor: "#0e2022",
             fillerColor: "rgba(54,194,255,.17)", handleStyle: { color: "#43d6cf" },
             textStyle: { color: "#8fa5bf" } }

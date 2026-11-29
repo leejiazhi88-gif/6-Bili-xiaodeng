@@ -226,11 +226,11 @@ const commonAxis = {
   axisLabel: { color: "#789b98", hideOverlap: true },
   splitLine: { show: false }, axisPointer: { show: true }
 };
-function chartOption(lines, { volume = false, title = "", unit = "", disableInside = false } = {}) {
+function chartOption(lines, { volume = false, unit = "", sharedZoom = false, showSlider = true } = {}) {
   return {
     animation: false,
     backgroundColor: "transparent",
-    grid: { left: volume ? 54 : 72, right: volume ? 58 : 32, top: volume ? 50 : 55, bottom: 58 },
+    grid: { left: volume ? 54 : 72, right: volume ? 58 : 32, top: volume ? 50 : 55, bottom: showSlider ? 58 : 36 },
     title: { show: false },
     tooltip: {
       trigger: "axis", axisPointer: { type: "cross" },
@@ -242,13 +242,13 @@ function chartOption(lines, { volume = false, title = "", unit = "", disableInsi
       }
     },
     legend: { show: false, selected: Object.fromEntries(lines.map(line => [line.name,true])) },
-    xAxis: { ...commonAxis, min: "${BOARD_START.sh}" },
+    xAxis: { ...commonAxis, min: "${BOARD_START.sh}", ...(sharedZoom ? { max: "${END}" } : {}) },
     yAxis: volume ? [
       { type: "value", scale: true, name: "亿手", axisLabel: { color: "#789b98" }, splitLine: { lineStyle: { color: "#1b3737" } } },
       { type: "value", scale: true, name: "亿元", opposite: true, axisLabel: { color: "#789b98" }, splitLine: { show: false } }
     ] : { type: "value", scale: true, name: unit, axisLabel: { color: "#789b98" }, splitLine: { lineStyle: { color: "#1b3737" } } },
     dataZoom: [
-      { type: "slider", bottom: 8, height: 20, borderColor: "#35545a", backgroundColor: "#0e2022",
+      { type: "slider", show: showSlider, brushSelect: false, bottom: 8, height: 20, borderColor: "#35545a", backgroundColor: "#0e2022",
         fillerColor: "rgba(246,200,95,.18)", handleStyle: { color: "#f5c96a" },
         textStyle: { color: "#91aaa8" }, start: 0, end: 100 }
     ],
@@ -262,17 +262,17 @@ const chartConfigs = [
     { name: "创业板指", rows: DATA.sh, field: "close", color: COLORS.sh, marks: true },
     { name: "科创50", rows: DATA.k50, field: "close", color: COLORS.k50 },
     { name: "科创综指", rows: DATA.sz, field: "close", color: COLORS.sz }
-  ], { unit: "点", disableInside: true }],
+  ], { unit: "点", sharedZoom: true, showSlider: false }],
   ["chart-pe", [
     { name: "创业板指 PE", rows: DATA.sh, field: "pe", color: COLORS.sh },
     { name: "科创50 PE", rows: DATA.k50, field: "pe", color: COLORS.k50 },
     { name: "科创综指 PE", rows: DATA.overviewPe.sz, field: "pe", color: COLORS.sz }
-  ], { unit: "倍" }],
+  ], { unit: "倍", sharedZoom: true, showSlider: false }],
   ["chart-profit", [
     { name: "创业板指利润", rows: DATA.sh, field: "profitYi", color: COLORS.sh },
     { name: "科创50利润", rows: DATA.k50, field: "profitYi", color: COLORS.k50 },
     { name: "科创综指利润", rows: DATA.sz, field: "profitYi", color: COLORS.sz }
-  ], { unit: "亿元" }]
+  ], { unit: "亿元", sharedZoom: true }]
 ];
 for (const [key, name, rows] of [
   ["sh", "创业板指", DATA.sh], ["k50", "科创50", DATA.k50], ["sz", "科创综指", DATA.sz]
@@ -286,6 +286,14 @@ const charts = chartConfigs.map(([id, lines, options]) => {
   const chart = echarts.init(document.getElementById(id), null, { renderer: "canvas" });
   chart.setOption(chartOption(lines, options));
   return chart;
+});
+const linkedOverviewCharts = charts.filter((_, i) => chartConfigs[i][2].sharedZoom);
+const overviewSlider = linkedOverviewCharts.at(-1);
+overviewSlider.on("datazoom", () => {
+  const { start, end } = overviewSlider.getOption().dataZoom[0];
+  for (const chart of linkedOverviewCharts) {
+    if (chart !== overviewSlider) chart.dispatchAction({ type: "dataZoom", start, end }, { silent: true });
+  }
 });
 
 const overviewEnabled = { sh: true, k50: true, sz: true };
@@ -352,12 +360,6 @@ function applySharedRange(years) {
     chart.dispatchAction({
       type: "dataZoom",
       dataZoomIndex: 0,
-      startValue,
-      endValue
-    });
-    chart.dispatchAction({
-      type: "dataZoom",
-      dataZoomIndex: 1,
       startValue,
       endValue
     });
