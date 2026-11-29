@@ -27,7 +27,7 @@ function runtime() {
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const active = prefix => document.querySelector('#' + prefix + 'MetricTabs .active')?.dataset.metric;
   const metadata = (id, s) => {
-    const overview = {'chart-price':['指数价格','点'], 'chart-pe':['市盈率 PE(TTM)','倍'], 'chart-profit':['归母净利润 TTM','亿元']};
+    const overview = {'chart-price':['指数价格','点'], 'chart-pe':['市盈率 PE(TTM)','倍'], 'chart-profit':['归母净利润 TTM · ' + peModeLabel(),'亿元']};
     if (overview[id]) return overview[id];
     if (id.startsWith('chart-volume')) return [({'chart-volume-sh':'创业板指','chart-volume-k50':'科创50','chart-volume-sz':'科创综指'})[id] + ' · 交易规模', s.name === '成交量' ? '亿手' : '亿元'];
     if (id === 'valuationChart') return [document.querySelector('#valuationMetricTabs .active')?.textContent, active('valuation') === 'pe' ? '倍' : '%'];

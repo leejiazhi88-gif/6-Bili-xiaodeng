@@ -287,12 +287,14 @@ def build_index_profit(weight_by_date, income_cache):
         if not valid_values:
             continue
         total_profit = sum(valid_values)
+        positive_profit = sum(value for value in valid_values if value > 0)
         result.append(
             {
                 "date": f"{period[:4]}-{period[4:6]}-{period[6:]}",
                 "period": period,
                 "profitCny": round(total_profit, 2),
                 "profitYi": round(total_profit / 100000000, 4),
+                "positiveProfitYi": round(positive_profit / 100000000, 4),
                 "memberCount": len(codes),
                 "coveredCount": len(valid_values),
                 "coverage": round(len(valid_values) / len(codes) * 100, 4),

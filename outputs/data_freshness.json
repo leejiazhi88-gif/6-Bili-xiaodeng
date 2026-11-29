@@ -1,5 +1,5 @@
 {
-  "inspectedAt": "2026-11-29T06:05:55.829Z",
+  "inspectedAt": "2026-11-29T08:33:23.784Z",
   "note": "Dates are valid row/period labels and may be weekly or monthly labels, not actual observation dates. Read source meta for as-of/check dates. Compare daily, monthly, quarterly and semiannual disclosure schedules separately; this report alone does not prove source freshness.",
   "sources": {
     "market_overview_data": {
@@ -63,7 +63,8 @@
             "profitYi": "2026-09-30",
             "memberCount": "2026-09-30",
             "coveredCount": "2026-09-30",
-            "coverage": "2026-09-30"
+            "coverage": "2026-09-30",
+            "positiveProfitYi": "2026-09-30"
           }
         },
         "sz": {
@@ -75,7 +76,8 @@
             "profitYi": "2026-09-30",
             "memberCount": "2026-09-30",
             "coveredCount": "2026-09-30",
-            "coverage": "2026-09-30"
+            "coverage": "2026-09-30",
+            "positiveProfitYi": "2026-09-30"
           }
         },
         "k50": {
@@ -87,7 +89,8 @@
             "profitYi": "2026-09-30",
             "memberCount": "2026-09-30",
             "coveredCount": "2026-09-30",
-            "coverage": "2026-09-30"
+            "coverage": "2026-09-30",
+            "positiveProfitYi": "2026-09-30"
           }
         }
       }

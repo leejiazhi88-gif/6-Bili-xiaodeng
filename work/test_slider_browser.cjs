@@ -58,8 +58,16 @@ async function grab(page, id, drag) {
       assert.ok(after[2].start < before[2].start, "drag should move the shared time window");
       assert.ok(after.every(z => z.startValue === after[2].startValue && z.endValue === after[2].endValue));
       assert.deepEqual(await zoom(page, independent), independentBefore);
+      const profitReadings = () => page.evaluate(() => echarts.getInstanceByDom(document.getElementById("chart-profit"))
+        .getOption().series.map(series => series.data.findLast(point => Number.isFinite(point[1]))));
+      const netProfit = await profitReadings();
       await page.locator('#globalPeModes [data-pe-mode="positive"]').click();
       assert.deepEqual(await zoom(page, linked), after, "changing PE basis must retain the time window");
+      const positiveProfit = await profitReadings();
+      assert.ok(positiveProfit.every((point, index) => point[0] === netProfit[index][0] && point[1] > netProfit[index][1]));
+      assert.match(await page.locator("#chart-profit-latest .chart-reading-heading").textContent(), /不含亏损/);
+      await page.locator('#globalPeModes [data-pe-mode="inclusive"]').click();
+      assert.deepEqual(await profitReadings(), netProfit);
       for (const id of independent) await grab(page, id, false);
       assert.deepEqual(errors, []);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
