@@ -158,6 +158,10 @@ function htmlTemplate(data, echartsSource) {
         <button data-years="20">20年</button>
         <button class="active" data-years="0">全部</button>
       </div>
+      <div class="ranges" id="globalPeModes" role="group" aria-label="全页PE口径">
+        <button type="button" class="active" data-pe-mode="inclusive" aria-pressed="true">PE含亏损</button>
+        <button type="button" data-pe-mode="positive" aria-pressed="false">PE不含亏损</button>
+      </div>
       <div class="overview-series-controls" id="overviewSeriesControls" role="group" aria-label="总览指数选择">
         <label style="--series-color:var(--sh)"><input type="checkbox" data-index="sh" checked><i class="dot" style="background:var(--sh)"></i>创业板指</label>
         <label style="--series-color:var(--k50)"><input type="checkbox" data-index="k50" checked><i class="dot" style="background:var(--k50)"></i>科创50</label>
@@ -168,6 +172,7 @@ function htmlTemplate(data, echartsSource) {
       <h2 class="chart-heading">指数价格</h2>
       <div id="chart-price" class="index-chart"></div>
       <h2 class="chart-heading">市盈率 PE(TTM)</h2><div id="chart-pe" class="index-chart"></div>
+      <div class="note" id="peThresholdNote"></div>
       <h2 class="chart-heading">归母净利润 TTM（亿元）</h2><div id="chart-profit" class="index-chart"></div>
       <h2 class="chart-heading">交易规模</h2>
       <div class="volume-charts">
@@ -262,7 +267,7 @@ const chartConfigs = [
   ["chart-pe", [
     { name: "创业板指 PE", rows: DATA.sh, field: "pe", color: COLORS.sh },
     { name: "科创50 PE", rows: DATA.k50, field: "pe", color: COLORS.k50 },
-    { name: "科创综指 PE · 整体法", rows: DATA.overviewPe.sz, field: "pe", color: COLORS.sz }
+    { name: "科创综指 PE", rows: DATA.overviewPe.sz, field: "pe", color: COLORS.sz }
   ], { unit: "倍" }],
   ["chart-profit", [
     { name: "创业板指利润", rows: DATA.sh, field: "profitYi", color: COLORS.sh },
@@ -285,6 +290,55 @@ const charts = chartConfigs.map(([id, lines, options]) => {
 });
 
 const overviewEnabled = { sh: true, k50: true, sz: true };
+let globalPeMode = "inclusive";
+let overviewYears = 0;
+const peMarkets = ["sh", "k50", "sz"];
+const peNames = ["创业板指", "科创50", "科创综指"];
+const peModeLabel = () => globalPeMode === "positive" ? "不含亏损" : "含亏损";
+const peDaily = key => globalPeMode === "positive" ? DATA.positivePeDaily[key] : DATA.valuationPeDaily[key];
+const peWeekly = key => globalPeMode === "positive" ? DATA.positivePeWeekly[key] :
+  key === "sz" ? DATA.overviewPe.sz : DATA[key];
+function peSample(key, years) {
+  const start = new Date("${END}T00:00:00Z");
+  start.setUTCFullYear(start.getUTCFullYear() - years);
+  const cutoff = years ? start.toISOString().slice(0, 10) : "";
+  return peDaily(key).filter(row => row.date >= cutoff && Number.isFinite(row.pe));
+}
+function peThresholds(sample) {
+  const sorted = sample.map(row => row.pe).sort((a, b) => a - b);
+  return [0.2, 0.8].map(q => sorted[Math.ceil(sorted.length * q) - 1]);
+}
+function peReferenceLines(sample, color, percentile = false) {
+  const [low, high] = percentile ? [20, 80] : peThresholds(sample);
+  return { silent: true, symbol: "none", animation: false,
+    label: { show: percentile, position: "insideEndTop", color },
+    data: [[low, "20% 低位", "dotted"], [high, "80% 高位", "dashed"]]
+      .filter(([value]) => Number.isFinite(value))
+      .map(([yAxis, name, type]) => ({ yAxis, name, label: { formatter: name }, lineStyle: { type, color, opacity: 0.75 } })) };
+}
+function renderOverviewPe() {
+  const chart = charts[chartConfigs.findIndex(([id]) => id === "chart-pe")];
+  const samples = peMarkets.map(key => peSample(key, overviewYears));
+  chart.setOption({ series: peMarkets.map((key, i) => ({
+    data: points(peWeekly(key), "pe"),
+    markLine: peReferenceLines(samples[i], COLORS[key])
+  })) });
+  document.getElementById("peThresholdNote").textContent =
+    peModeLabel() + " · 20%低位（点线）／80%高位（虚线）：" +
+    samples.map((sample, i) => {
+      const [lo, hi] = peThresholds(sample);
+      return peNames[i] + " " + fmt(lo) + " / " + fmt(hi) + "倍";
+    }).join("；") + "。按所选范围内各指数有效交易日计算。";
+}
+document.querySelectorAll("#globalPeModes button").forEach(button => button.addEventListener("click", () => {
+  globalPeMode = button.dataset.peMode;
+  document.querySelectorAll("#globalPeModes button").forEach(item => {
+    item.classList.toggle("active", item === button);
+    item.setAttribute("aria-pressed", String(item === button));
+  });
+  renderOverviewPe();
+  document.dispatchEvent(new Event("global-pe-mode-changed"));
+}));
 function applyOverviewSelection() {
   chartConfigs.forEach(([id, lines], position) => {
     const chart = charts[position];
@@ -314,6 +368,8 @@ document.querySelectorAll("#overviewSeriesControls input").forEach(input => inpu
 }));
 
 function applySharedRange(years) {
+  overviewYears = years;
+  renderOverviewPe();
   const end = new Date("${END}T00:00:00Z");
   const start = new Date(end);
   if (years) start.setUTCFullYear(start.getUTCFullYear() - years);
@@ -358,11 +414,14 @@ async function main() {
   const official = JSON.parse(fs.readFileSync(path.join(ROOT, "work", "star_official_valuation.json"), "utf8"));
   const officialHistory = JSON.parse(fs.readFileSync(path.join(ROOT, "work", "star_official_history.json"), "utf8"));
   const starAggregate = JSON.parse(fs.readFileSync(path.join(ROOT, "work", "star_aggregate_pe.json"), "utf8"));
+  const positivePeDaily = JSON.parse(fs.readFileSync(path.join(ROOT, "work", "positive_pe.json"), "utf8"));
   const echartsSource = fs.readFileSync(path.join(ROOT, "work", "echarts.min.js"), "utf8");
   const data = { sh, sz, k50, official, officialHistory, starAggregate,
     overviewPe: { sz: lastByWeek(starAggregate.rows) },
     officialOverviewPe: { sz: lastByWeek(officialHistory.rows) },
     valuationPeDaily: { sh: overview.sh, k50: overview.k50, sz: starAggregate.rows },
+    positivePeDaily, positivePeWeekly: Object.fromEntries(Object.entries(positivePeDaily)
+      .map(([key, rows]) => [key, lastByWeek(rows)])),
     stats: { sh: stats(sh), sz: stats(sz), k50: stats(k50) } };
   fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
   fs.writeFileSync(OUTPUT, htmlTemplate(data, echartsSource), "utf8");

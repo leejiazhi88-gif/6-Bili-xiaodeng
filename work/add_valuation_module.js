@@ -58,9 +58,6 @@ const css = `
     .panel-subtitle { color: var(--muted); font-size: 11px; margin-top: 4px; }
     .metric-tabs, .range-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
     .metric-tabs { padding: 13px 15px 0; }
-    #valuationPeModes { padding-top: 8px; align-items: center; }
-    #valuationPeModes .mode-label { color: var(--muted); font-size: 12px; margin-right: 4px; }
-    #valuationPeModes[hidden] { display: none; }
     .metric-tab, .range-tab { padding: 7px 10px; font-size: 12px; }
     .range-tab { padding: 5px 8px; }
     .metric-tab[disabled] {
@@ -120,11 +117,6 @@ const moduleHtml = `
           <button class="metric-tab active" data-metric="pe">PE(TTM)</button>
           <button class="metric-tab" data-metric="pePercentile">PE历史分位</button>
         </div>
-        <div class="metric-tabs" id="valuationPeModes" role="group" aria-label="科创综指PE口径">
-          <span class="mode-label">科创综指 PE 口径</span>
-          <button type="button" class="metric-tab active" data-pe-mode="aggregate">整体法（含亏损）</button>
-          <button type="button" class="metric-tab" data-pe-mode="official">中证官方</button>
-        </div>
         <div class="metric-note">
           <span id="valuationMetricNote">PE越高，市场对未来盈利增长的要求越高。</span>
           <span class="metric-reading" id="valuationMetricCoverage"></span>
@@ -142,51 +134,28 @@ ${END_MARKER}
 const js = `
   <script id="valuation-module-script">
   (() => {
-    const valuationExtra = __VALUATION_EXTRA__;
     const fmt = (value, digits = 1) => Number.isFinite(value)
       ? Number(value).toLocaleString("zh-CN", { minimumFractionDigits: digits, maximumFractionDigits: digits })
       : "--";
 
-    const valuationData = { sh: DATA.sh, sz: DATA.overviewPe.sz, k50: DATA.k50 };
-    valuationExtra.k50 = DATA.k50;
-    valuationExtra.sz = DATA.official.snapshots;
     const metricConfig = {
       pe: {
-        title: "PE(TTM)", unit: "倍", subtitle: "三个指数PE按自然周最后交易日展示；科创综指可切换统计口径",
-        note: "科创综指整体法接近Choice展示口径，但不是Choice原始数据。"
+        title: "PE(TTM)", unit: "倍", subtitle: "三个指数PE按自然周最后交易日展示"
       },
       pePercentile: {
         title: "PE历史分位", unit: "%", subtitle: "各时点相对当前所选时间跨度的位置",
         note: "80%以上通常属于样本高位，20%以下通常属于样本低位。", fixedRange: true
-      },
-      pbPercentile: {
-        title: "PB历史分位", unit: "%", subtitle: "指数市净率相对当前所选时间跨度的位置",
-        note: "PB更适合观察金融、周期及资产密集型指数的估值位置。", fixedRange: true, extra: true
-      },
-
+      }
     };
-
-    const methodology = {
-      "pe": "图上按自然周最后交易日（通常周五）显示代表点，不是周均值。科创综指整体法=月度成分快照（补入已核实的月中变动）的全部总市值/已披露的TTM利润合计，亏损照计。正式利润表发布前采用已公告业绩快报（季度累计值换算为TTM）净利润；无完整利润的成分股市值计入、利润暂按0；停牌股沿用最后可用市值。自2025-01-27起有数据，不是Choice原始值。",
-      "pePercentile": "图上按自然周最后交易日（通常周五）显示代表点；分位按所选跨度内全部有效交易日PE计算：不高于该点PE的交易日数/有效交易日总数。科创综指随上方口径切换，不同口径的分位不可混用。",
-      "pbPercentile": "采样：创业板指按自然周取最后有效交易日PB；科创50按年内7天分组取最后有效交易日PB并保留起点，日期可能不同。分位按当前所选跨度内各自有效PB样本计算，不是周均值或仅用当时已知历史。科创综指暂无连续PB，不绘制。",
-};
-
-    function metricRows(market, field) {
-      return metricConfig[field].extra ? valuationExtra[market] : valuationData[market];
-    }
 
     const chart = echarts.init(document.getElementById("valuationChart"), null, { renderer: "canvas" });
     let activeMetric = "pe";
-    let peMode = "aggregate";
     let activeYears = 10;
 
-    function rowsForActiveRange(market, field) {
-      const sourceField = field === "pePercentile" ? "pe"
-        : field === "pbPercentile" ? "pb" : field;
-      const rows = metricRows(market, field).filter(row => Number.isFinite(row[sourceField]));
+    function rowsForActiveRange(market) {
+      const rows = peWeekly(market);
       if (!activeYears || !rows.length) return rows;
-      const end = new Date(rows[rows.length - 1].date + "T00:00:00Z");
+      const end = new Date(DATA.sh.at(-1).date + "T00:00:00Z");
       const cutoff = new Date(end);
       cutoff.setUTCFullYear(cutoff.getUTCFullYear() - activeYears);
       return rows.filter(row => new Date(row.date + "T00:00:00Z") >= cutoff);
@@ -201,59 +170,36 @@ const js = `
       return sorted.length ? low / sorted.length * 100 : NaN;
     }
 
-    function valuationPoints(market, field) {
-      if (market === "sz" && field !== "pe" && field !== "pePercentile") return [];
-      const rows = rowsForActiveRange(market, field);
-      if (field === "pePercentile" || field === "pbPercentile") {
-        const sourceField = field === "pePercentile" ? "pe" : "pb";
-        const rankRows = field === "pePercentile" && market === "sz" && peMode === "official"
-          ? DATA.officialHistory.rows
-          : field === "pePercentile" ? DATA.valuationPeDaily[market] : rows;
-        const end = rankRows[rankRows.length - 1]?.date;
-        const cutoff = end && activeYears ? new Date(end + "T00:00:00Z") : null;
-        if (cutoff) cutoff.setUTCFullYear(cutoff.getUTCFullYear() - activeYears);
-        const sorted = rankRows.filter(row => Number.isFinite(row[sourceField]) &&
-          (!cutoff || new Date(row.date + "T00:00:00Z") >= cutoff))
-          .map(row => row[sourceField]).sort((a, b) => a - b);
-        return rows.map(row => [row.date, percentileRank(sorted, row[sourceField])]);
-      }
-      return rows.map(row => [row.date, row[field]]);
+    function valuationPoints(market, sorted) {
+      return rowsForActiveRange(market).map(row => [row.date,
+        !Number.isFinite(row.pe) ? null : activeMetric === "pe" ? row.pe : percentileRank(sorted, row.pe)]);
     }
 
     function renderValuationChart() {
       const cfg = metricConfig[activeMetric];
       const selected = { ...(chart.getOption()?.legend?.[0]?.selected || {}) };
-      valuationData.sz = peMode === "official" ? DATA.officialOverviewPe.sz : DATA.overviewPe.sz;
-      document.getElementById("valuationPeModes").hidden = activeMetric === "pbPercentile";
+      const samples = Object.fromEntries(peMarkets.map(key => [key, peSample(key, activeYears)]));
+      const sorted = Object.fromEntries(peMarkets.map(key => [key, samples[key].map(row => row.pe).sort((a, b) => a - b)]));
       document.getElementById("valuationMethodology").textContent =
-        activeMetric === "pe" && peMode === "official"
-          ? "科创综指取中证指数公布的滚动市盈率，自2024-10-23起按自然周最后交易日显示代表点；它与含亏损整体法计算规则不同。创业板指、科创50仍取Tushare指数PE。"
-          : methodology[activeMetric];
-      const shPoints = valuationPoints("sh", activeMetric);
-      const szPoints = valuationPoints("sz", activeMetric);
-      const k50Points = valuationPoints("k50", activeMetric);
+        "按自然周最后交易日展示。分位及20%／80%参考线按所选范围内各指数全部有效日PE计算。含亏损：创业板指、科创50采用Tushare指数PE，科创综指复算且计入负利润。不含亏损：只汇总TTM归母利润为正的成分股市值与利润；根据月度成分快照及已核实调整复算，历史覆盖较短，缺失不补。";
+      const shPoints = valuationPoints("sh", sorted.sh);
+      const szPoints = valuationPoints("sz", sorted.sz);
+      const k50Points = valuationPoints("k50", sorted.k50);
       const rangeLabel = activeYears ? activeYears + "年" : "全部可用";
-      chart.valuationReading = { sample: activeYears ? activeYears + "年样本" : "全部有效交易日样本",
+      chart.valuationReading = { sample: peModeLabel() + " · " + (activeYears ? "近" + activeYears + "年内有效样本" : "全部有效交易日样本"),
         items: [["sh", "创业板指"], ["k50", "科创50"], ["sz", "科创综指"]].map(([market, name]) => {
-          const source = market === "sz" && peMode === "official" ? DATA.officialHistory.rows : DATA.valuationPeDaily[market];
-          const valid = source.filter(row => Number.isFinite(row.pe));
-          const latest = valid[valid.length - 1];
-          const cutoff = latest && activeYears ? new Date(latest.date + "T00:00:00Z") : null;
-          if (cutoff) cutoff.setUTCFullYear(cutoff.getUTCFullYear() - activeYears);
-          const sorted = valid.filter(row => !cutoff || new Date(row.date + "T00:00:00Z") >= cutoff)
-            .map(row => row.pe).sort((a, b) => a - b);
+          const latest = samples[market].at(-1);
           return { name, date: latest?.date, pe: latest?.pe,
-            percentile: latest ? percentileRank(sorted, latest.pe) : null };
+            percentile: latest ? percentileRank(sorted[market], latest.pe) : null };
         }) };
       document.getElementById("valuationMetricSubtitle").textContent =
         cfg.fixedRange ? cfg.subtitle + "（" + rangeLabel + "样本动态计算）" : cfg.subtitle;
       document.getElementById("valuationMetricNote").textContent =
-        (activeMetric === "pe" && peMode === "official"
-          ? "科创综指为中证官方滚动PE，与另两条Tushare口径不宜直接比较。" : cfg.note) +
-        (activeMetric === "pbPercentile" ? " 科创综指暂无连续PB数据。" : "");
+        activeMetric === "pe" ? "20%低位（点线）／80%高位（虚线）：" +
+          peMarkets.map((key, i) => peNames[i] + " " + peThresholds(samples[key]).map(value => fmt(value, 2)).join(" / ") + "倍").join("；") : cfg.note;
       document.getElementById("valuationMetricCoverage").textContent = [
         ["创业板指", shPoints], ["科创50", k50Points],
-        ["科创综指·" + (peMode === "official" ? "中证" : "整体法"), szPoints]
+        ["科创综指", szPoints]
       ].filter(([, points]) => points.length).map(([name, points]) =>
         name + " " + fmt(points[points.length - 1][1], 2) + cfg.unit + " · " + points[0][0] + "起"
       ).join(" / ");
@@ -298,14 +244,15 @@ const js = `
             handleStyle: { color: "#f5c96a" }, textStyle: { color: "#8fa5bf" } }
         ],
       };
-      const line = (name, data, color) => ({
+      const line = (key, name, data, color) => ({
         name, type: "line", data, showSymbol: false, sampling: "lttb",
-        lineStyle: { width: 2, color }, itemStyle: { color }, emphasis: { focus: "series" }
+        lineStyle: { width: 2, color }, itemStyle: { color }, emphasis: { focus: "series" },
+        markLine: peReferenceLines(samples[key], cfg.fixedRange ? "#a5aa9d" : color, cfg.fixedRange)
       });
       chart.setOption({ ...chartOption, series: [
-        { ...line("创业板指", shPoints, COLORS.sh), markArea: riskArea },
-        line("科创50", k50Points, COLORS.k50),
-        line("科创综指", szPoints, COLORS.sz)
+        { ...line("sh", "创业板指", shPoints, COLORS.sh), markArea: riskArea },
+        line("k50", "科创50", k50Points, COLORS.k50),
+        line("sz", "科创综指", szPoints, COLORS.sz)
       ].filter(item => item.data.length) }, true);
     }
 
@@ -317,14 +264,7 @@ const js = `
         renderValuationChart();
       });
     });
-    document.querySelectorAll("#valuationPeModes [data-pe-mode]").forEach(button => {
-      button.addEventListener("click", () => {
-        peMode = button.dataset.peMode;
-        document.querySelectorAll("#valuationPeModes [data-pe-mode]")
-          .forEach(item => item.classList.toggle("active", item === button));
-        renderValuationChart();
-      });
-    });
+    document.addEventListener("global-pe-mode-changed", renderValuationChart);
     document.querySelectorAll("#valuationRangeTabs [data-years]").forEach(button => {
       button.addEventListener("click", () => {
         activeYears = Number(button.dataset.years);
@@ -348,8 +288,6 @@ const js = `
 if (!fs.existsSync(VALUATION_DATA_FILE)) {
   throw new Error("Missing valuation_data.json. Run fetch_valuation_data.py first.");
 }
-const valuationExtra = JSON.parse(fs.readFileSync(VALUATION_DATA_FILE, "utf8"));
-const valuationJs = js.replace("__VALUATION_EXTRA__", JSON.stringify(valuationExtra));
 let html = stripExistingModule(fs.readFileSync(OUTPUT, "utf8"));
 
 function insertBeforeLast(source, marker, content) {
@@ -361,7 +299,7 @@ function insertBeforeLast(source, marker, content) {
 html = insertBeforeLast(html, "</head>", css + "\n");
 html = html.replace('<main class="wrap">', '<main class="wrap" id="overview">' + nav);
 html = insertBeforeLast(html, "</main>", moduleHtml + "\n");
-html = insertBeforeLast(html, "</body>", valuationJs + "\n");
+html = insertBeforeLast(html, "</body>", js + "\n");
 fs.writeFileSync(OUTPUT, html, "utf8");
 
 console.log(JSON.stringify({ output: OUTPUT, bytes: fs.statSync(OUTPUT).size }, null, 2));

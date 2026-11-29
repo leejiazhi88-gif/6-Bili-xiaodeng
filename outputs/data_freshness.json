@@ -1,5 +1,5 @@
 {
-  "inspectedAt": "2026-11-27T13:00:05.610Z",
+  "inspectedAt": "2026-11-29T06:05:55.829Z",
   "note": "Dates are valid row/period labels and may be weekly or monthly labels, not actual observation dates. Read source meta for as-of/check dates. Compare daily, monthly, quarterly and semiannual disclosure schedules separately; this report alone does not prove source freshness.",
   "sources": {
     "market_overview_data": {
@@ -130,6 +130,38 @@
             "pe": "2026-11-27",
             "members": "2026-11-27",
             "profitCoverage": "2026-11-27"
+          }
+        }
+      }
+    },
+    "positive_pe": {
+      "meta": {},
+      "series": {
+        "sz": {
+          "rows": 444,
+          "firstDate": "2025-01-27",
+          "lastDate": "2026-11-27",
+          "latestValidDate": {
+            "pe": "2026-11-27",
+            "coverage": "2026-11-27"
+          }
+        },
+        "sh": {
+          "rows": 726,
+          "firstDate": "2023-11-29",
+          "lastDate": "2026-11-27",
+          "latestValidDate": {
+            "pe": "2026-11-27",
+            "coverage": "2026-11-27"
+          }
+        },
+        "k50": {
+          "rows": 726,
+          "firstDate": "2023-11-29",
+          "lastDate": "2026-11-27",
+          "latestValidDate": {
+            "pe": "2026-11-27",
+            "coverage": "2026-11-27"
           }
         }
       }
