@@ -34,15 +34,15 @@ const { chromium } = require("playwright");
       const metrics = () => page.evaluate(() => ["chart-pe", "valuationChart"].map(id => {
         const chart = echarts.getInstanceByDom(document.getElementById(id));
         return chart.getOption().series.map(series => ({
-          last: series.data.at(-1)?.[1], levels: series.markLine.data.map(x => x.yAxis)
+          last: series.data.at(-1)?.[1], levels: series.markLine?.data?.length ?? 0
         }));
       }));
       const inclusive = await metrics();
       await page.locator('#globalPeModes [data-pe-mode="positive"]').click();
       const filtered = await metrics();
       for (const [i, series] of filtered.entries()) {
-        assert.ok(series.every((item, j) => item.last < inclusive[i][j].last && item.levels.length === 2));
-        assert.ok(series.every((item, j) => item.levels[0] !== inclusive[i][j].levels[0]));
+        assert.ok(series.every((item, j) => item.last < inclusive[i][j].last));
+        assert.ok(series.every((item, j) => !item.levels && !inclusive[i][j].levels));
       }
       await page.evaluate(() => {
         const chart = echarts.getInstanceByDom(document.getElementById("valuationChart"));
@@ -64,7 +64,7 @@ const { chromium } = require("playwright");
         assert.notEqual(selected["科创综指"], false);
         if (selector.includes("pePercentile")) {
           const rankLines = (await metrics())[1];
-          assert.ok(rankLines.every(series => series.levels.join(",") === "20,80"));
+          assert.ok(rankLines.every(series => !series.levels));
         }
         assert.equal(await page.locator('#valuationChart-latest [role="meter"]').count(), 1);
         assert.match(await page.locator('#valuationChart-latest').textContent(), /PE分位/);

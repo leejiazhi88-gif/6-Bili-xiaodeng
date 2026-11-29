@@ -181,7 +181,7 @@ const js = `
       const samples = Object.fromEntries(peMarkets.map(key => [key, peSample(key, activeYears)]));
       const sorted = Object.fromEntries(peMarkets.map(key => [key, samples[key].map(row => row.pe).sort((a, b) => a - b)]));
       document.getElementById("valuationMethodology").textContent =
-        "按自然周最后交易日展示。分位及20%／80%参考线按所选范围内各指数全部有效日PE计算。含亏损：创业板指、科创50采用Tushare指数PE，科创综指复算且计入负利润。不含亏损：只汇总TTM归母利润为正的成分股市值与利润；根据月度成分快照及已核实调整复算，历史覆盖较短，缺失不补。";
+        "按自然周最后交易日展示。历史分位按所选范围内各指数全部有效日PE计算。含亏损：创业板指、科创50采用Tushare指数PE，科创综指复算且计入负利润。不含亏损：只汇总TTM归母利润为正的成分股市值与利润；根据月度成分快照及已核实调整复算，历史覆盖较短，缺失不补。";
       const shPoints = valuationPoints("sh", sorted.sh);
       const szPoints = valuationPoints("sz", sorted.sz);
       const k50Points = valuationPoints("k50", sorted.k50);
@@ -195,8 +195,7 @@ const js = `
       document.getElementById("valuationMetricSubtitle").textContent =
         cfg.fixedRange ? cfg.subtitle + "（" + rangeLabel + "样本动态计算）" : cfg.subtitle;
       document.getElementById("valuationMetricNote").textContent =
-        activeMetric === "pe" ? "20%低位（点线）／80%高位（虚线）：" +
-          peMarkets.map((key, i) => peNames[i] + " " + peThresholds(samples[key]).map(value => fmt(value, 2)).join(" / ") + "倍").join("；") : cfg.note;
+        activeMetric === "pe" ? "PE越高，市场对未来盈利增长的要求越高。" : cfg.note;
       document.getElementById("valuationMetricCoverage").textContent = [
         ["创业板指", shPoints], ["科创50", k50Points],
         ["科创综指", szPoints]
@@ -244,15 +243,14 @@ const js = `
             handleStyle: { color: "#f5c96a" }, textStyle: { color: "#8fa5bf" } }
         ],
       };
-      const line = (key, name, data, color) => ({
+      const line = (name, data, color) => ({
         name, type: "line", data, showSymbol: false, sampling: "lttb",
-        lineStyle: { width: 2, color }, itemStyle: { color }, emphasis: { focus: "series" },
-        markLine: peReferenceLines(samples[key], cfg.fixedRange ? "#a5aa9d" : color, cfg.fixedRange)
+        lineStyle: { width: 2, color }, itemStyle: { color }, emphasis: { focus: "series" }
       });
       chart.setOption({ ...chartOption, series: [
-        { ...line("sh", "创业板指", shPoints, COLORS.sh), markArea: riskArea },
-        line("k50", "科创50", k50Points, COLORS.k50),
-        line("sz", "科创综指", szPoints, COLORS.sz)
+        { ...line("创业板指", shPoints, COLORS.sh), markArea: riskArea },
+        line("科创50", k50Points, COLORS.k50),
+        line("科创综指", szPoints, COLORS.sz)
       ].filter(item => item.data.length) }, true);
     }
 

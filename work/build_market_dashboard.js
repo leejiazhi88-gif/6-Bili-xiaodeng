@@ -172,7 +172,6 @@ function htmlTemplate(data, echartsSource) {
       <h2 class="chart-heading">指数价格</h2>
       <div id="chart-price" class="index-chart"></div>
       <h2 class="chart-heading">市盈率 PE(TTM)</h2><div id="chart-pe" class="index-chart"></div>
-      <div class="note" id="peThresholdNote"></div>
       <h2 class="chart-heading">归母净利润 TTM（亿元）</h2><div id="chart-profit" class="index-chart"></div>
       <h2 class="chart-heading">交易规模</h2>
       <div class="volume-charts">
@@ -291,9 +290,7 @@ const charts = chartConfigs.map(([id, lines, options]) => {
 
 const overviewEnabled = { sh: true, k50: true, sz: true };
 let globalPeMode = "inclusive";
-let overviewYears = 0;
 const peMarkets = ["sh", "k50", "sz"];
-const peNames = ["创业板指", "科创50", "科创综指"];
 const peModeLabel = () => globalPeMode === "positive" ? "不含亏损" : "含亏损";
 const peDaily = key => globalPeMode === "positive" ? DATA.positivePeDaily[key] : DATA.valuationPeDaily[key];
 const peWeekly = key => globalPeMode === "positive" ? DATA.positivePeWeekly[key] :
@@ -304,31 +301,9 @@ function peSample(key, years) {
   const cutoff = years ? start.toISOString().slice(0, 10) : "";
   return peDaily(key).filter(row => row.date >= cutoff && Number.isFinite(row.pe));
 }
-function peThresholds(sample) {
-  const sorted = sample.map(row => row.pe).sort((a, b) => a - b);
-  return [0.2, 0.8].map(q => sorted[Math.ceil(sorted.length * q) - 1]);
-}
-function peReferenceLines(sample, color, percentile = false) {
-  const [low, high] = percentile ? [20, 80] : peThresholds(sample);
-  return { silent: true, symbol: "none", animation: false,
-    label: { show: percentile, position: "insideEndTop", color },
-    data: [[low, "20% 低位", "dotted"], [high, "80% 高位", "dashed"]]
-      .filter(([value]) => Number.isFinite(value))
-      .map(([yAxis, name, type]) => ({ yAxis, name, label: { formatter: name }, lineStyle: { type, color, opacity: 0.75 } })) };
-}
 function renderOverviewPe() {
   const chart = charts[chartConfigs.findIndex(([id]) => id === "chart-pe")];
-  const samples = peMarkets.map(key => peSample(key, overviewYears));
-  chart.setOption({ series: peMarkets.map((key, i) => ({
-    data: points(peWeekly(key), "pe"),
-    markLine: peReferenceLines(samples[i], COLORS[key])
-  })) });
-  document.getElementById("peThresholdNote").textContent =
-    peModeLabel() + " · 20%低位（点线）／80%高位（虚线）：" +
-    samples.map((sample, i) => {
-      const [lo, hi] = peThresholds(sample);
-      return peNames[i] + " " + fmt(lo) + " / " + fmt(hi) + "倍";
-    }).join("；") + "。按所选范围内各指数有效交易日计算。";
+  chart.setOption({ series: peMarkets.map(key => ({ data: points(peWeekly(key), "pe") })) });
 }
 document.querySelectorAll("#globalPeModes button").forEach(button => button.addEventListener("click", () => {
   globalPeMode = button.dataset.peMode;
@@ -368,8 +343,6 @@ document.querySelectorAll("#overviewSeriesControls input").forEach(input => inpu
 }));
 
 function applySharedRange(years) {
-  overviewYears = years;
-  renderOverviewPe();
   const end = new Date("${END}T00:00:00Z");
   const start = new Date(end);
   if (years) start.setUTCFullYear(start.getUTCFullYear() - years);

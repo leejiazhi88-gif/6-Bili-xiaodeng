@@ -321,7 +321,6 @@
       <h2 class="chart-heading">指数价格</h2>
       <div id="chart-price" class="index-chart"></div>
       <h2 class="chart-heading">市盈率 PE(TTM)</h2><div id="chart-pe" class="index-chart"></div>
-      <div class="note" id="peThresholdNote"></div>
       <h2 class="chart-heading">归母净利润 TTM（亿元）</h2><div id="chart-profit" class="index-chart"></div>
       <h2 class="chart-heading">交易规模</h2>
       <div class="volume-charts">
@@ -714,9 +713,7 @@ const charts = chartConfigs.map(([id, lines, options]) => {
 
 const overviewEnabled = { sh: true, k50: true, sz: true };
 let globalPeMode = "inclusive";
-let overviewYears = 0;
 const peMarkets = ["sh", "k50", "sz"];
-const peNames = ["创业板指", "科创50", "科创综指"];
 const peModeLabel = () => globalPeMode === "positive" ? "不含亏损" : "含亏损";
 const peDaily = key => globalPeMode === "positive" ? DATA.positivePeDaily[key] : DATA.valuationPeDaily[key];
 const peWeekly = key => globalPeMode === "positive" ? DATA.positivePeWeekly[key] :
@@ -727,31 +724,9 @@ function peSample(key, years) {
   const cutoff = years ? start.toISOString().slice(0, 10) : "";
   return peDaily(key).filter(row => row.date >= cutoff && Number.isFinite(row.pe));
 }
-function peThresholds(sample) {
-  const sorted = sample.map(row => row.pe).sort((a, b) => a - b);
-  return [0.2, 0.8].map(q => sorted[Math.ceil(sorted.length * q) - 1]);
-}
-function peReferenceLines(sample, color, percentile = false) {
-  const [low, high] = percentile ? [20, 80] : peThresholds(sample);
-  return { silent: true, symbol: "none", animation: false,
-    label: { show: percentile, position: "insideEndTop", color },
-    data: [[low, "20% 低位", "dotted"], [high, "80% 高位", "dashed"]]
-      .filter(([value]) => Number.isFinite(value))
-      .map(([yAxis, name, type]) => ({ yAxis, name, label: { formatter: name }, lineStyle: { type, color, opacity: 0.75 } })) };
-}
 function renderOverviewPe() {
   const chart = charts[chartConfigs.findIndex(([id]) => id === "chart-pe")];
-  const samples = peMarkets.map(key => peSample(key, overviewYears));
-  chart.setOption({ series: peMarkets.map((key, i) => ({
-    data: points(peWeekly(key), "pe"),
-    markLine: peReferenceLines(samples[i], COLORS[key])
-  })) });
-  document.getElementById("peThresholdNote").textContent =
-    peModeLabel() + " · 20%低位（点线）／80%高位（虚线）：" +
-    samples.map((sample, i) => {
-      const [lo, hi] = peThresholds(sample);
-      return peNames[i] + " " + fmt(lo) + " / " + fmt(hi) + "倍";
-    }).join("；") + "。按所选范围内各指数有效交易日计算。";
+  chart.setOption({ series: peMarkets.map(key => ({ data: points(peWeekly(key), "pe") })) });
 }
 document.querySelectorAll("#globalPeModes button").forEach(button => button.addEventListener("click", () => {
   globalPeMode = button.dataset.peMode;
@@ -791,8 +766,6 @@ document.querySelectorAll("#overviewSeriesControls input").forEach(input => inpu
 }));
 
 function applySharedRange(years) {
-  overviewYears = years;
-  renderOverviewPe();
   const end = new Date("2026-11-27T00:00:00Z");
   const start = new Date(end);
   if (years) start.setUTCFullYear(start.getUTCFullYear() - years);
@@ -871,7 +844,7 @@ window.addEventListener("resize", () => charts.forEach(chart => chart.resize()))
       const samples = Object.fromEntries(peMarkets.map(key => [key, peSample(key, activeYears)]));
       const sorted = Object.fromEntries(peMarkets.map(key => [key, samples[key].map(row => row.pe).sort((a, b) => a - b)]));
       document.getElementById("valuationMethodology").textContent =
-        "按自然周最后交易日展示。分位及20%／80%参考线按所选范围内各指数全部有效日PE计算。含亏损：创业板指、科创50采用Tushare指数PE，科创综指复算且计入负利润。不含亏损：只汇总TTM归母利润为正的成分股市值与利润；根据月度成分快照及已核实调整复算，历史覆盖较短，缺失不补。";
+        "按自然周最后交易日展示。历史分位按所选范围内各指数全部有效日PE计算。含亏损：创业板指、科创50采用Tushare指数PE，科创综指复算且计入负利润。不含亏损：只汇总TTM归母利润为正的成分股市值与利润；根据月度成分快照及已核实调整复算，历史覆盖较短，缺失不补。";
       const shPoints = valuationPoints("sh", sorted.sh);
       const szPoints = valuationPoints("sz", sorted.sz);
       const k50Points = valuationPoints("k50", sorted.k50);
@@ -885,8 +858,7 @@ window.addEventListener("resize", () => charts.forEach(chart => chart.resize()))
       document.getElementById("valuationMetricSubtitle").textContent =
         cfg.fixedRange ? cfg.subtitle + "（" + rangeLabel + "样本动态计算）" : cfg.subtitle;
       document.getElementById("valuationMetricNote").textContent =
-        activeMetric === "pe" ? "20%低位（点线）／80%高位（虚线）：" +
-          peMarkets.map((key, i) => peNames[i] + " " + peThresholds(samples[key]).map(value => fmt(value, 2)).join(" / ") + "倍").join("；") : cfg.note;
+        activeMetric === "pe" ? "PE越高，市场对未来盈利增长的要求越高。" : cfg.note;
       document.getElementById("valuationMetricCoverage").textContent = [
         ["创业板指", shPoints], ["科创50", k50Points],
         ["科创综指", szPoints]
@@ -934,15 +906,14 @@ window.addEventListener("resize", () => charts.forEach(chart => chart.resize()))
             handleStyle: { color: "#f5c96a" }, textStyle: { color: "#8fa5bf" } }
         ],
       };
-      const line = (key, name, data, color) => ({
+      const line = (name, data, color) => ({
         name, type: "line", data, showSymbol: false, sampling: "lttb",
-        lineStyle: { width: 2, color }, itemStyle: { color }, emphasis: { focus: "series" },
-        markLine: peReferenceLines(samples[key], cfg.fixedRange ? "#a5aa9d" : color, cfg.fixedRange)
+        lineStyle: { width: 2, color }, itemStyle: { color }, emphasis: { focus: "series" }
       });
       chart.setOption({ ...chartOption, series: [
-        { ...line("sh", "创业板指", shPoints, COLORS.sh), markArea: riskArea },
-        line("k50", "科创50", k50Points, COLORS.k50),
-        line("sz", "科创综指", szPoints, COLORS.sz)
+        { ...line("创业板指", shPoints, COLORS.sh), markArea: riskArea },
+        line("科创50", k50Points, COLORS.k50),
+        line("科创综指", szPoints, COLORS.sz)
       ].filter(item => item.data.length) }, true);
     }
 
