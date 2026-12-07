@@ -214,7 +214,16 @@ for (const def of definitions) {
     assert.equal(ui.controls.hidden, false);
     selectedMode(ui, 30);
     const raw = expectedRaw(def, def.metrics[0])[0];
-    checkSample(raw, ui.series()[0], 30, raw.data.length - 1);
+    const restored = ui.series()[0];
+    const windowSize = 30;
+    const lastComplete = raw.data.findLastIndex((_, index) =>
+      index >= windowSize - 1 && raw.data.slice(index - windowSize + 1, index + 1)
+        .every(point => Number.isFinite(point[1])));
+    assert.ok(lastComplete >= 0, 'Expected at least one complete window');
+    checkSample(raw, restored, windowSize, lastComplete);
+    for (const [date] of raw.data.slice(lastComplete + 1)) {
+      assert.equal(restored.data.find(point => point[0] === date)?.[1], null, date);
+    }
   });
 
   test(def.prefix + ": time-range boundary averages use earlier history; selecting one curve retains averages", () => {

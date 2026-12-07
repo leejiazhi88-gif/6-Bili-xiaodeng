@@ -1,98 +1,104 @@
 {
-  "checkedAt": "2026-11-27T13:00:05.361Z",
+  "checkedAt": "2026-12-07T06:26:28.937Z",
   "mode": "daily",
-  "expectedSession": "20261127",
+  "expectedSession": "20261204",
   "note": "checkedAt validates task output, not a new disclosure date. Source/report dates and fund checkedAt remain in data_freshness.json. executed tasks may reuse source caches; resumed outputs retain their original validation time.",
   "status": "complete_with_source_lags",
-  "marginDetailRowsAtExpectedSession": 0,
+  "marginDetailRowsAtExpectedSession": 4492,
   "tasks": [
     {
       "id": "profit",
-      "checkedAt": "2026-11-27T12:57:17.781Z",
+      "checkedAt": "2026-12-07T02:24:33.029Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "largeMoney",
-      "checkedAt": "2026-11-27T12:57:23.042Z",
+      "checkedAt": "2026-12-07T02:25:53.904Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "retail",
-      "checkedAt": "2026-11-27T12:57:26.016Z",
+      "checkedAt": "2026-12-07T02:26:46.303Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "market",
-      "checkedAt": "2026-11-27T12:57:27.572Z",
+      "checkedAt": "2026-12-07T02:26:47.625Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "starAggregatePe",
-      "checkedAt": "2026-11-27T12:57:44.038Z",
+      "checkedAt": "2026-12-07T02:27:01.545Z",
+      "execution": "executed",
+      "contentChanged": true
+    },
+    {
+      "id": "positivePe",
+      "checkedAt": "2026-12-07T02:27:09.845Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "starSnapshot",
-      "checkedAt": "2026-11-27T12:57:44.560Z",
+      "checkedAt": "2026-12-07T02:27:10.428Z",
       "execution": "executed",
-      "contentChanged": false
+      "contentChanged": true
     },
     {
       "id": "starHistory",
-      "checkedAt": "2026-11-27T12:57:44.886Z",
+      "checkedAt": "2026-12-07T02:27:11.305Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "retailIndices",
-      "checkedAt": "2026-11-27T12:57:51.989Z",
+      "checkedAt": "2026-12-07T02:27:23.479Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "retailWeeklyMeans",
-      "checkedAt": "2026-11-27T12:57:55.102Z",
+      "checkedAt": "2026-12-07T02:27:26.965Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "etf",
-      "checkedAt": "2026-11-27T12:58:04.967Z",
+      "checkedAt": "2026-12-07T02:27:36.286Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "valuation",
-      "checkedAt": "2026-11-27T12:58:05.223Z",
+      "checkedAt": "2026-12-07T02:27:36.540Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "refinancing",
-      "checkedAt": "2026-11-27T12:58:06.638Z",
+      "checkedAt": "2026-12-07T02:27:38.039Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "official",
-      "checkedAt": "2026-11-27T12:58:09.972Z",
+      "checkedAt": "2026-12-07T02:27:46.682Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "northHoldings",
-      "checkedAt": "2026-11-27T12:58:10.339Z",
+      "checkedAt": "2026-12-07T02:27:47.996Z",
       "execution": "executed",
       "contentChanged": false
     },
     {
       "id": "fundReports",
-      "checkedAt": "2026-11-27T13:00:05.360Z",
+      "checkedAt": "2026-12-07T06:26:28.929Z",
       "execution": "executed",
       "contentChanged": true
     }
@@ -110,8 +116,28 @@
     },
     {
       "source": "index_profit_data",
+      "series": "sh",
+      "field": "positiveProfitYi",
+      "frequency": "quarter",
+      "expectedDate": "2026-09-30",
+      "latestValidDate": "2026-09-30",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "index_profit_data",
       "series": "k50",
       "field": "profitYi",
+      "frequency": "quarter",
+      "expectedDate": "2026-09-30",
+      "latestValidDate": "2026-09-30",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "index_profit_data",
+      "series": "k50",
+      "field": "positiveProfitYi",
       "frequency": "quarter",
       "expectedDate": "2026-09-30",
       "latestValidDate": "2026-09-30",
@@ -129,32 +155,42 @@
       "missingAtLatestRow": false
     },
     {
-      "source": "large_money_sentiment_data",
-      "series": "series",
-      "field": "blockAmount",
-      "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "source": "index_profit_data",
+      "series": "sz",
+      "field": "positiveProfitYi",
+      "frequency": "quarter",
+      "expectedDate": "2026-09-30",
+      "latestValidDate": "2026-09-30",
       "status": "current",
       "missingAtLatestRow": false
     },
     {
       "source": "large_money_sentiment_data",
       "series": "series",
+      "field": "blockAmount",
+      "frequency": "session",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
+      "missingAtLatestRow": true
+    },
+    {
+      "source": "large_money_sentiment_data",
+      "series": "series",
       "field": "institutionBlockNet",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
-      "missingAtLatestRow": false
+      "missingAtLatestRow": true
     },
     {
       "source": "large_money_sentiment_data",
       "series": "series",
       "field": "holderNetShares",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -163,8 +199,8 @@
       "series": "sh",
       "field": "blockAmount",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -173,8 +209,8 @@
       "series": "sh",
       "field": "institutionBlockNet",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -183,8 +219,8 @@
       "series": "sh",
       "field": "holderNetAmount",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -193,8 +229,8 @@
       "series": "k50",
       "field": "blockAmount",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -203,8 +239,8 @@
       "series": "k50",
       "field": "institutionBlockNet",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -213,8 +249,8 @@
       "series": "k50",
       "field": "holderNetAmount",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -223,8 +259,8 @@
       "series": "sz",
       "field": "blockAmount",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -233,8 +269,8 @@
       "series": "sz",
       "field": "institutionBlockNet",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -243,8 +279,8 @@
       "series": "sz",
       "field": "holderNetAmount",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -253,8 +289,8 @@
       "series": "series",
       "field": "amount",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -263,8 +299,8 @@
       "series": "series",
       "field": "volumeProxy",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -273,8 +309,8 @@
       "series": "series",
       "field": "turnover",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -283,8 +319,8 @@
       "series": "series",
       "field": "marginBalance",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -293,8 +329,8 @@
       "series": "series",
       "field": "marginFloatRatio",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -303,8 +339,8 @@
       "series": "sh",
       "field": "close",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -313,8 +349,8 @@
       "series": "sh",
       "field": "amountYi",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -323,8 +359,8 @@
       "series": "sh",
       "field": "volumeYiShou",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -333,8 +369,8 @@
       "series": "sh",
       "field": "pe",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -343,8 +379,8 @@
       "series": "k50",
       "field": "close",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -353,8 +389,8 @@
       "series": "k50",
       "field": "amountYi",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -363,8 +399,8 @@
       "series": "k50",
       "field": "volumeYiShou",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -373,8 +409,8 @@
       "series": "k50",
       "field": "pe",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -383,8 +419,8 @@
       "series": "sz",
       "field": "close",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -393,8 +429,8 @@
       "series": "sz",
       "field": "amountYi",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -403,8 +439,8 @@
       "series": "sz",
       "field": "volumeYiShou",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -413,8 +449,38 @@
       "series": "rows",
       "field": "pe",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "positive_pe",
+      "series": "sh",
+      "field": "pe",
+      "frequency": "session",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "positive_pe",
+      "series": "k50",
+      "field": "pe",
+      "frequency": "session",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "positive_pe",
+      "series": "sz",
+      "field": "pe",
+      "frequency": "session",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -423,8 +489,8 @@
       "series": "snapshots",
       "field": "pe",
       "frequency": "monthSession",
-      "expectedDate": "2026-10-30",
-      "latestValidDate": "2026-10-30",
+      "expectedDate": "2026-11-30",
+      "latestValidDate": "2026-11-30",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -433,8 +499,8 @@
       "series": "snapshots",
       "field": "pb",
       "frequency": "monthSession",
-      "expectedDate": "2026-10-30",
-      "latestValidDate": "2026-10-30",
+      "expectedDate": "2026-11-30",
+      "latestValidDate": "2026-11-30",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -443,8 +509,8 @@
       "series": "rows",
       "field": "pe",
       "frequency": "officialSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -453,8 +519,8 @@
       "series": "sh",
       "field": "turnover",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -463,28 +529,28 @@
       "series": "sh",
       "field": "marginBalance",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
-      "missingAtLatestRow": true
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
+      "missingAtLatestRow": false
     },
     {
       "source": "retail_index_metrics",
       "series": "sh",
       "field": "marginFloatRatio",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
-      "missingAtLatestRow": true
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
+      "missingAtLatestRow": false
     },
     {
       "source": "retail_index_metrics",
       "series": "k50",
       "field": "turnover",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -493,28 +559,28 @@
       "series": "k50",
       "field": "marginBalance",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
-      "missingAtLatestRow": true
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
+      "missingAtLatestRow": false
     },
     {
       "source": "retail_index_metrics",
       "series": "k50",
       "field": "marginFloatRatio",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
-      "missingAtLatestRow": true
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
+      "missingAtLatestRow": false
     },
     {
       "source": "retail_index_metrics",
       "series": "sz",
       "field": "turnover",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -523,28 +589,28 @@
       "series": "sz",
       "field": "marginBalance",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
-      "missingAtLatestRow": true
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
+      "missingAtLatestRow": false
     },
     {
       "source": "retail_index_metrics",
       "series": "sz",
       "field": "marginFloatRatio",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
-      "missingAtLatestRow": true
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
+      "missingAtLatestRow": false
     },
     {
       "source": "retail_weekly_averages",
       "series": "market",
       "field": "amount",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -553,8 +619,8 @@
       "series": "market",
       "field": "volume",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -563,8 +629,8 @@
       "series": "market",
       "field": "turnover",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -573,8 +639,8 @@
       "series": "sh",
       "field": "amount",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -583,8 +649,8 @@
       "series": "sh",
       "field": "volume",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -593,8 +659,8 @@
       "series": "sh",
       "field": "turnover",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -603,8 +669,8 @@
       "series": "k50",
       "field": "amount",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -613,8 +679,8 @@
       "series": "k50",
       "field": "volume",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -623,8 +689,8 @@
       "series": "k50",
       "field": "turnover",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -633,8 +699,8 @@
       "series": "sz",
       "field": "amount",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -643,8 +709,8 @@
       "series": "sz",
       "field": "volume",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -653,8 +719,8 @@
       "series": "sz",
       "field": "turnover",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -663,8 +729,8 @@
       "series": "series",
       "field": "sh",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -673,8 +739,8 @@
       "series": "series",
       "field": "k50",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -683,8 +749,8 @@
       "series": "series",
       "field": "sz",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -693,8 +759,8 @@
       "series": "series",
       "field": "total",
       "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -703,8 +769,8 @@
       "series": "sh",
       "field": "pb",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -713,8 +779,8 @@
       "series": "sh",
       "field": "pbPercentile",
       "frequency": "session",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -723,8 +789,8 @@
       "series": "series",
       "field": "refinanceFund",
       "frequency": "month",
-      "expectedDate": "2026-10-31",
-      "latestValidDate": "2026-10-31",
+      "expectedDate": "2026-11-30",
+      "latestValidDate": "2026-11-30",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -733,8 +799,8 @@
       "series": "series",
       "field": "refinanceBoards.chinext.refinanceFund",
       "frequency": "month",
-      "expectedDate": "2026-10-31",
-      "latestValidDate": "2026-10-31",
+      "expectedDate": "2026-11-30",
+      "latestValidDate": "2026-11-30",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -743,8 +809,8 @@
       "series": "series",
       "field": "refinanceBoards.star.refinanceFund",
       "frequency": "month",
-      "expectedDate": "2026-10-31",
-      "latestValidDate": "2026-10-31",
+      "expectedDate": "2026-11-30",
+      "latestValidDate": "2026-11-30",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -753,8 +819,8 @@
       "series": "series",
       "field": "ipoFund",
       "frequency": "currentMonth",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-07",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -763,8 +829,8 @@
       "series": "series",
       "field": "holderNetReductionAmount",
       "frequency": "currentMonth",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-07",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -773,8 +839,8 @@
       "series": "series",
       "field": "ipoBoards.chinext.ipoFund",
       "frequency": "currentMonth",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-07",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -783,8 +849,8 @@
       "series": "series",
       "field": "ipoBoards.star.ipoFund",
       "frequency": "currentMonth",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-07",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -793,8 +859,8 @@
       "series": "series",
       "field": "holderBoards.chinext.holderNetReductionAmount",
       "frequency": "currentMonth",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-07",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -803,8 +869,8 @@
       "series": "series",
       "field": "holderBoards.star.holderNetReductionAmount",
       "frequency": "currentMonth",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-27",
+      "expectedDate": "2026-12-07",
+      "latestValidDate": "2026-12-07",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -951,63 +1017,23 @@
   ],
   "warnings": [
     {
-      "source": "retail_index_metrics",
-      "series": "sh",
-      "field": "marginBalance",
-      "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
+      "source": "large_money_sentiment_data",
+      "series": "series",
+      "field": "blockAmount",
+      "frequency": "session",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
       "missingAtLatestRow": true
     },
     {
-      "source": "retail_index_metrics",
-      "series": "sh",
-      "field": "marginFloatRatio",
-      "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
-      "missingAtLatestRow": true
-    },
-    {
-      "source": "retail_index_metrics",
-      "series": "k50",
-      "field": "marginBalance",
-      "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
-      "missingAtLatestRow": true
-    },
-    {
-      "source": "retail_index_metrics",
-      "series": "k50",
-      "field": "marginFloatRatio",
-      "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
-      "missingAtLatestRow": true
-    },
-    {
-      "source": "retail_index_metrics",
-      "series": "sz",
-      "field": "marginBalance",
-      "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
-      "missingAtLatestRow": true
-    },
-    {
-      "source": "retail_index_metrics",
-      "series": "sz",
-      "field": "marginFloatRatio",
-      "frequency": "laggedSession",
-      "expectedDate": "2026-11-27",
-      "latestValidDate": "2026-11-26",
-      "status": "source_lag",
+      "source": "large_money_sentiment_data",
+      "series": "series",
+      "field": "institutionBlockNet",
+      "frequency": "session",
+      "expectedDate": "2026-12-04",
+      "latestValidDate": "2026-12-04",
+      "status": "current",
       "missingAtLatestRow": true
     }
   ]
