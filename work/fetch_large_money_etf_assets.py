@@ -91,8 +91,12 @@ def main():
     token = get_token()
     funds = {}
     for status in ['L','D']:
-        for fund in request(token,'etf_basic',{'list_status':status},'ts_code,index_code,list_date,delist_date,list_status'):
-            if fund.get('index_code') in INDEX_CODES.values():
+        for fund in request(token, 'etf_basic', {'list_status': status},
+                            'ts_code,csname,index_code,list_date,delist_date,list_status'):
+            # The endpoint also lists index-tracking LOFs. They publish shares
+            # quarterly and are outside the ETF asset series' universe.
+            name = str(fund.get('csname') or '').upper()
+            if fund.get('index_code') in INDEX_CODES.values() and 'LOF' not in name:
                 funds[fund['ts_code']] = fund
     if not funds:
         raise RuntimeError('Empty ETF universe')
