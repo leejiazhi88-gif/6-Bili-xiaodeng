@@ -1,104 +1,104 @@
 {
-  "checkedAt": "2026-12-16T09:30:50.122Z",
+  "checkedAt": "2026-12-18T15:03:15.060Z",
   "mode": "daily",
-  "expectedSession": "20261215",
+  "expectedSession": "20261218",
   "note": "checkedAt validates task output, not a new disclosure date. Source/report dates and fund checkedAt remain in data_freshness.json. executed tasks may reuse source caches; resumed outputs retain their original validation time.",
-  "status": "current",
-  "marginDetailRowsAtExpectedSession": 4493,
+  "status": "complete_with_source_lags",
+  "marginDetailRowsAtExpectedSession": 0,
   "tasks": [
     {
       "id": "fundReports",
-      "checkedAt": "2026-12-16T09:18:21.810Z",
-      "execution": "resumed_verified_output",
-      "contentChanged": false
-    },
-    {
-      "id": "profit",
-      "checkedAt": "2026-12-16T08:59:43.251Z",
-      "execution": "resumed_verified_output",
+      "checkedAt": "2026-12-18T14:59:27.980Z",
+      "execution": "executed",
       "contentChanged": false
     },
     {
       "id": "largeMoney",
-      "checkedAt": "2026-12-16T08:59:47.894Z",
-      "execution": "resumed_verified_output",
-      "contentChanged": true
-    },
-    {
-      "id": "retail",
-      "checkedAt": "2026-12-16T08:59:50.931Z",
-      "execution": "resumed_verified_output",
-      "contentChanged": true
-    },
-    {
-      "id": "starSnapshot",
-      "checkedAt": "2026-12-16T09:00:21.997Z",
-      "execution": "resumed_verified_output",
-      "contentChanged": false
-    },
-    {
-      "id": "starHistory",
-      "checkedAt": "2026-12-16T09:00:22.890Z",
-      "execution": "resumed_verified_output",
-      "contentChanged": true
-    },
-    {
-      "id": "retailIndices",
-      "checkedAt": "2026-12-16T09:00:28.840Z",
-      "execution": "resumed_verified_output",
-      "contentChanged": true
-    },
-    {
-      "id": "etf",
-      "checkedAt": "2026-12-16T09:19:05.095Z",
-      "execution": "resumed_verified_output",
-      "contentChanged": true
-    },
-    {
-      "id": "market",
-      "checkedAt": "2026-12-16T09:30:19.637Z",
+      "checkedAt": "2026-12-18T14:59:37.983Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
-      "id": "refinancing",
-      "checkedAt": "2026-12-16T09:30:20.263Z",
+      "id": "retail",
+      "checkedAt": "2026-12-18T14:59:40.913Z",
+      "execution": "executed",
+      "contentChanged": true
+    },
+    {
+      "id": "market",
+      "checkedAt": "2026-12-18T14:59:42.583Z",
+      "execution": "executed",
+      "contentChanged": true
+    },
+    {
+      "id": "starSnapshot",
+      "checkedAt": "2026-12-18T14:59:42.772Z",
+      "execution": "executed",
+      "contentChanged": false
+    },
+    {
+      "id": "starHistory",
+      "checkedAt": "2026-12-18T14:59:42.946Z",
+      "execution": "executed",
+      "contentChanged": true
+    },
+    {
+      "id": "retailIndices",
+      "checkedAt": "2026-12-18T14:59:48.338Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "retailWeeklyMeans",
-      "checkedAt": "2026-12-16T09:30:25.220Z",
+      "checkedAt": "2026-12-18T14:59:51.465Z",
+      "execution": "executed",
+      "contentChanged": true
+    },
+    {
+      "id": "etf",
+      "checkedAt": "2026-12-18T15:00:00.991Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "valuation",
-      "checkedAt": "2026-12-16T09:30:25.549Z",
+      "checkedAt": "2026-12-18T15:00:01.221Z",
+      "execution": "executed",
+      "contentChanged": true
+    },
+    {
+      "id": "refinancing",
+      "checkedAt": "2026-12-18T15:00:03.064Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "official",
-      "checkedAt": "2026-12-16T09:30:28.188Z",
+      "checkedAt": "2026-12-18T15:00:05.506Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "northHoldings",
-      "checkedAt": "2026-12-16T09:30:28.473Z",
+      "checkedAt": "2026-12-18T15:00:05.741Z",
+      "execution": "executed",
+      "contentChanged": false
+    },
+    {
+      "id": "profit",
+      "checkedAt": "2026-12-18T15:02:50.394Z",
       "execution": "executed",
       "contentChanged": false
     },
     {
       "id": "starAggregatePe",
-      "checkedAt": "2026-12-16T09:30:42.732Z",
+      "checkedAt": "2026-12-18T15:03:07.230Z",
       "execution": "executed",
       "contentChanged": true
     },
     {
       "id": "positivePe",
-      "checkedAt": "2026-12-16T09:30:50.120Z",
+      "checkedAt": "2026-12-18T15:03:15.058Z",
       "execution": "executed",
       "contentChanged": true
     }
@@ -185,72 +185,12 @@
       "missingAtLatestRow": false
     },
     {
-      "source": "index_profit_data",
-      "series": "sh",
-      "field": "profitYi",
-      "frequency": "quarter",
-      "expectedDate": "2026-09-30",
-      "latestValidDate": "2026-09-30",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "index_profit_data",
-      "series": "sh",
-      "field": "positiveProfitYi",
-      "frequency": "quarter",
-      "expectedDate": "2026-09-30",
-      "latestValidDate": "2026-09-30",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "index_profit_data",
-      "series": "k50",
-      "field": "profitYi",
-      "frequency": "quarter",
-      "expectedDate": "2026-09-30",
-      "latestValidDate": "2026-09-30",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "index_profit_data",
-      "series": "k50",
-      "field": "positiveProfitYi",
-      "frequency": "quarter",
-      "expectedDate": "2026-09-30",
-      "latestValidDate": "2026-09-30",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "index_profit_data",
-      "series": "sz",
-      "field": "profitYi",
-      "frequency": "quarter",
-      "expectedDate": "2026-09-30",
-      "latestValidDate": "2026-09-30",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "index_profit_data",
-      "series": "sz",
-      "field": "positiveProfitYi",
-      "frequency": "quarter",
-      "expectedDate": "2026-09-30",
-      "latestValidDate": "2026-09-30",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
       "source": "large_money_sentiment_data",
       "series": "series",
       "field": "blockAmount",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -259,8 +199,8 @@
       "series": "series",
       "field": "institutionBlockNet",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -269,8 +209,8 @@
       "series": "series",
       "field": "holderNetShares",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -279,8 +219,8 @@
       "series": "sh",
       "field": "blockAmount",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -289,8 +229,8 @@
       "series": "sh",
       "field": "institutionBlockNet",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -299,8 +239,8 @@
       "series": "sh",
       "field": "holderNetAmount",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -309,8 +249,8 @@
       "series": "k50",
       "field": "blockAmount",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -319,8 +259,8 @@
       "series": "k50",
       "field": "institutionBlockNet",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -329,8 +269,8 @@
       "series": "k50",
       "field": "holderNetAmount",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -339,8 +279,8 @@
       "series": "sz",
       "field": "blockAmount",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -349,8 +289,8 @@
       "series": "sz",
       "field": "institutionBlockNet",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -359,8 +299,8 @@
       "series": "sz",
       "field": "holderNetAmount",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -369,8 +309,8 @@
       "series": "series",
       "field": "amount",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -379,8 +319,8 @@
       "series": "series",
       "field": "volumeProxy",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -389,8 +329,8 @@
       "series": "series",
       "field": "turnover",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -399,8 +339,8 @@
       "series": "series",
       "field": "marginBalance",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -409,8 +349,118 @@
       "series": "series",
       "field": "marginFloatRatio",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "market_overview_data",
+      "series": "sh",
+      "field": "close",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "market_overview_data",
+      "series": "sh",
+      "field": "amountYi",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "market_overview_data",
+      "series": "sh",
+      "field": "volumeYiShou",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "market_overview_data",
+      "series": "sh",
+      "field": "pe",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "market_overview_data",
+      "series": "k50",
+      "field": "close",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "market_overview_data",
+      "series": "k50",
+      "field": "amountYi",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "market_overview_data",
+      "series": "k50",
+      "field": "volumeYiShou",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "market_overview_data",
+      "series": "k50",
+      "field": "pe",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "market_overview_data",
+      "series": "sz",
+      "field": "close",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "market_overview_data",
+      "series": "sz",
+      "field": "amountYi",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "market_overview_data",
+      "series": "sz",
+      "field": "volumeYiShou",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -439,8 +489,8 @@
       "series": "rows",
       "field": "pe",
       "frequency": "officialSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -449,8 +499,8 @@
       "series": "sh",
       "field": "turnover",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -459,28 +509,28 @@
       "series": "sh",
       "field": "marginBalance",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
-      "status": "current",
-      "missingAtLatestRow": false
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
     },
     {
       "source": "retail_index_metrics",
       "series": "sh",
       "field": "marginFloatRatio",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
-      "status": "current",
-      "missingAtLatestRow": false
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
     },
     {
       "source": "retail_index_metrics",
       "series": "k50",
       "field": "turnover",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -489,28 +539,28 @@
       "series": "k50",
       "field": "marginBalance",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
-      "status": "current",
-      "missingAtLatestRow": false
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
     },
     {
       "source": "retail_index_metrics",
       "series": "k50",
       "field": "marginFloatRatio",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
-      "status": "current",
-      "missingAtLatestRow": false
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
     },
     {
       "source": "retail_index_metrics",
       "series": "sz",
       "field": "turnover",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -519,18 +569,138 @@
       "series": "sz",
       "field": "marginBalance",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
-      "status": "current",
-      "missingAtLatestRow": false
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
     },
     {
       "source": "retail_index_metrics",
       "series": "sz",
       "field": "marginFloatRatio",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-15",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "market",
+      "field": "amount",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "market",
+      "field": "volume",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "market",
+      "field": "turnover",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "sh",
+      "field": "amount",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "sh",
+      "field": "volume",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "sh",
+      "field": "turnover",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "k50",
+      "field": "amount",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "k50",
+      "field": "volume",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "k50",
+      "field": "turnover",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "sz",
+      "field": "amount",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "sz",
+      "field": "volume",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "retail_weekly_averages",
+      "series": "sz",
+      "field": "turnover",
+      "frequency": "session",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -539,8 +709,8 @@
       "series": "series",
       "field": "sh",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -549,8 +719,8 @@
       "series": "series",
       "field": "k50",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -559,8 +729,8 @@
       "series": "series",
       "field": "sz",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -569,118 +739,28 @@
       "series": "series",
       "field": "total",
       "frequency": "laggedSession",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
     {
-      "source": "market_overview_data",
+      "source": "valuation_data",
       "series": "sh",
-      "field": "close",
+      "field": "pb",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
     {
-      "source": "market_overview_data",
+      "source": "valuation_data",
       "series": "sh",
-      "field": "amountYi",
+      "field": "pbPercentile",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "market_overview_data",
-      "series": "sh",
-      "field": "volumeYiShou",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "market_overview_data",
-      "series": "sh",
-      "field": "pe",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "market_overview_data",
-      "series": "k50",
-      "field": "close",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "market_overview_data",
-      "series": "k50",
-      "field": "amountYi",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "market_overview_data",
-      "series": "k50",
-      "field": "volumeYiShou",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "market_overview_data",
-      "series": "k50",
-      "field": "pe",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "market_overview_data",
-      "series": "sz",
-      "field": "close",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "market_overview_data",
-      "series": "sz",
-      "field": "amountYi",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "market_overview_data",
-      "series": "sz",
-      "field": "volumeYiShou",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -715,152 +795,12 @@
       "missingAtLatestRow": false
     },
     {
-      "source": "retail_weekly_averages",
-      "series": "market",
-      "field": "amount",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "retail_weekly_averages",
-      "series": "market",
-      "field": "volume",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "retail_weekly_averages",
-      "series": "market",
-      "field": "turnover",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "retail_weekly_averages",
-      "series": "sh",
-      "field": "amount",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "retail_weekly_averages",
-      "series": "sh",
-      "field": "volume",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "retail_weekly_averages",
-      "series": "sh",
-      "field": "turnover",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "retail_weekly_averages",
-      "series": "k50",
-      "field": "amount",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "retail_weekly_averages",
-      "series": "k50",
-      "field": "volume",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "retail_weekly_averages",
-      "series": "k50",
-      "field": "turnover",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "retail_weekly_averages",
-      "series": "sz",
-      "field": "amount",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "retail_weekly_averages",
-      "series": "sz",
-      "field": "volume",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "retail_weekly_averages",
-      "series": "sz",
-      "field": "turnover",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "valuation_data",
-      "series": "sh",
-      "field": "pb",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
-      "source": "valuation_data",
-      "series": "sh",
-      "field": "pbPercentile",
-      "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
-      "status": "current",
-      "missingAtLatestRow": false
-    },
-    {
       "source": "official_sentiment_data",
       "series": "series",
       "field": "ipoFund",
       "frequency": "currentMonth",
-      "expectedDate": "2026-12-16",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -869,8 +809,8 @@
       "series": "series",
       "field": "holderNetReductionAmount",
       "frequency": "currentMonth",
-      "expectedDate": "2026-12-16",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -879,8 +819,8 @@
       "series": "series",
       "field": "ipoBoards.chinext.ipoFund",
       "frequency": "currentMonth",
-      "expectedDate": "2026-12-16",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -889,8 +829,8 @@
       "series": "series",
       "field": "ipoBoards.star.ipoFund",
       "frequency": "currentMonth",
-      "expectedDate": "2026-12-16",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -899,8 +839,8 @@
       "series": "series",
       "field": "holderBoards.chinext.holderNetReductionAmount",
       "frequency": "currentMonth",
-      "expectedDate": "2026-12-16",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -909,8 +849,8 @@
       "series": "series",
       "field": "holderBoards.star.holderNetReductionAmount",
       "frequency": "currentMonth",
-      "expectedDate": "2026-12-16",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -975,12 +915,72 @@
       "missingAtLatestRow": false
     },
     {
+      "source": "index_profit_data",
+      "series": "sh",
+      "field": "profitYi",
+      "frequency": "quarter",
+      "expectedDate": "2026-09-30",
+      "latestValidDate": "2026-09-30",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "index_profit_data",
+      "series": "sh",
+      "field": "positiveProfitYi",
+      "frequency": "quarter",
+      "expectedDate": "2026-09-30",
+      "latestValidDate": "2026-09-30",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "index_profit_data",
+      "series": "k50",
+      "field": "profitYi",
+      "frequency": "quarter",
+      "expectedDate": "2026-09-30",
+      "latestValidDate": "2026-09-30",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "index_profit_data",
+      "series": "k50",
+      "field": "positiveProfitYi",
+      "frequency": "quarter",
+      "expectedDate": "2026-09-30",
+      "latestValidDate": "2026-09-30",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "index_profit_data",
+      "series": "sz",
+      "field": "profitYi",
+      "frequency": "quarter",
+      "expectedDate": "2026-09-30",
+      "latestValidDate": "2026-09-30",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
+      "source": "index_profit_data",
+      "series": "sz",
+      "field": "positiveProfitYi",
+      "frequency": "quarter",
+      "expectedDate": "2026-09-30",
+      "latestValidDate": "2026-09-30",
+      "status": "current",
+      "missingAtLatestRow": false
+    },
+    {
       "source": "star_aggregate_pe",
       "series": "rows",
       "field": "pe",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -989,8 +989,8 @@
       "series": "sh",
       "field": "pe",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -999,8 +999,8 @@
       "series": "k50",
       "field": "pe",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     },
@@ -1009,11 +1009,72 @@
       "series": "sz",
       "field": "pe",
       "frequency": "session",
-      "expectedDate": "2026-12-15",
-      "latestValidDate": "2026-12-16",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-18",
       "status": "current",
       "missingAtLatestRow": false
     }
   ],
-  "warnings": []
+  "warnings": [
+    {
+      "source": "retail_index_metrics",
+      "series": "sh",
+      "field": "marginBalance",
+      "frequency": "laggedSession",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
+    },
+    {
+      "source": "retail_index_metrics",
+      "series": "sh",
+      "field": "marginFloatRatio",
+      "frequency": "laggedSession",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
+    },
+    {
+      "source": "retail_index_metrics",
+      "series": "k50",
+      "field": "marginBalance",
+      "frequency": "laggedSession",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
+    },
+    {
+      "source": "retail_index_metrics",
+      "series": "k50",
+      "field": "marginFloatRatio",
+      "frequency": "laggedSession",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
+    },
+    {
+      "source": "retail_index_metrics",
+      "series": "sz",
+      "field": "marginBalance",
+      "frequency": "laggedSession",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
+    },
+    {
+      "source": "retail_index_metrics",
+      "series": "sz",
+      "field": "marginFloatRatio",
+      "frequency": "laggedSession",
+      "expectedDate": "2026-12-18",
+      "latestValidDate": "2026-12-17",
+      "status": "source_lag",
+      "missingAtLatestRow": true
+    }
+  ]
 }
